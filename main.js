@@ -135,7 +135,7 @@
     list.innerHTML=empty;
     const available=await Promise.all(notes.map(async note=>{
       // Cross-origin Drive links are managed by the owner and may not support HEAD/CORS.
-      if (/^https?:\/\//i.test(note.file)) return note;
+      if (/^https?:\/\//i.test(note.file) || note.file.startsWith("/api/note?")) return note;
       try { const response=await fetch(note.file,{method:"HEAD"}); return response.ok?note:null; }
       catch (_) { return null; }
     }));

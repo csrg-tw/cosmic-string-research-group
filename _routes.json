@@ -3,7 +3,8 @@
   "include": [
     "/",
     "/index.html",
-    "/api/site-data"
+    "/api/site-data",
+    "/api/note"
   ],
   "exclude": []
 }

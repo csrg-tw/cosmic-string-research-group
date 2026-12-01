@@ -152,10 +152,18 @@ function webLink(value) {
   try { const url = new URL(value); return ["http:", "https:"].includes(url.protocol) ? value : ""; }
   catch (_) { return ""; }
 }
+export function drivePdfLink(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.hostname !== "drive.google.com") return "";
+    const m = url.pathname.match(/^\/file\/d\/([A-Za-z0-9_-]{1,200})(?:\/view|\/preview)?\/?$/);
+    const id = m?.[1] || (url.pathname === "/open" ? url.searchParams.get("id") : "");
+    return /^[A-Za-z0-9_-]{1,200}$/.test(id || "") ? "/api/note?id=" + encodeURIComponent(id) : "";
+  } catch (_) { return ""; }
+}
 function fileLink(value) {
-  // Retain the four existing repository PDFs; future public Drive links may be entered directly.
   if (/^notes\/[A-Za-z0-9_.-]+\.pdf$/i.test(value) && !value.includes("..")) return value;
-  return webLink(value);
+  return drivePdfLink(value) || webLink(value);
 }
 function newsDate(value) {
   const match = value.match(/^(\d{4})[./-](\d{1,2})[./-](\d{1,2})$/);
@@ -219,17 +227,19 @@ export function mapValueRanges(valueRanges) {
 }
 const encoder = new TextEncoder();
 const b64url = data => btoa(String.fromCharCode(...data)).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
-let tokenCache;
-async function googleToken(env) {
+const tokenCache = new Map();
+export async function googleToken(env, scope = "https://www.googleapis.com/auth/spreadsheets.readonly") {
   const email = env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
   const pem = String(env.GOOGLE_PRIVATE_KEY || "").replace(/\\n/g, "\n").replace(/-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----|\s+/g, "");
   if (!email || !pem) throw new Error("Missing Google Sheets credentials");
   const now = Math.floor(Date.now() / 1000);
-  if (tokenCache?.email === email && tokenCache.expires > now + 60) return tokenCache.token;
+  const cacheKey = email + " " + scope;
+  const cached = tokenCache.get(cacheKey);
+  if (cached && cached.expires > now + 60) return cached.token;
   const key = await crypto.subtle.importKey("pkcs8", Uint8Array.from(atob(pem), c => c.charCodeAt(0)),
     { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
   const body = b64url(encoder.encode(JSON.stringify({ alg: "RS256", typ: "JWT" }))) + "." +
-    b64url(encoder.encode(JSON.stringify({ iss: email, scope: "https://www.googleapis.com/auth/spreadsheets.readonly",
+    b64url(encoder.encode(JSON.stringify({ iss: email, scope,
       aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3500 })));
   const signature = b64url(new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, encoder.encode(body))));
   const response = await fetch("https://oauth2.googleapis.com/token", {
@@ -240,8 +250,8 @@ async function googleToken(env) {
   if (!response.ok) throw new Error("Google authorization failed");
   const result = await response.json();
   if (!result.access_token) throw new Error("Google authorization response missing token");
-  tokenCache = { email, token: result.access_token, expires: now + Math.min(Number(result.expires_in) || 3500, 3500) };
-  return tokenCache.token;
+  tokenCache.set(cacheKey, { token: result.access_token, expires: now + Math.min(Number(result.expires_in) || 3500, 3500) });
+  return result.access_token;
 }
 
 export async function getSiteData(env) {
