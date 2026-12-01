@@ -21,11 +21,11 @@
 
 四份既有 PDF 保留原網址 notes/*.pdf，新增 PDF 可上傳至 Google Drive，授予適合的公開檢視權限後將檔案網址填在學習筆記表。Drive 檔案存取權限必須單獨管理；網站不能替使用者開放文件權限。替換原有 PDF 的檔案連結不需更改 GitHub，既有舊網址仍保留以維持外部連結。
 
-試算表專供公開網站內容使用，不應放入未公開個人或研究資料。試算表本身維持非公開，Cloudflare 只讀取指定欄位，服務帳戶只有 Viewer 權限。網站每次載入讀取最新試算表內容；首頁由 Pages Function 填入搜尋標題與摘要並提供同一份即時資料給前端。當資料來源不可用，回傳 HTTP 503 並顯示明確錯誤，不顯示過期或已刪除的資料。沒有每日同步、每日重新部署或備用靜態內容檔。
+試算表專供公開網站內容使用，不應放入未公開個人或研究資料。試算表本身維持非公開，Cloudflare 只讀取指定欄位，服務帳戶只有 Viewer 權限。網站每次載入讀取最新試算表內容；首頁由 Pages Function 填入搜尋標題、摘要、研究方向、成員、會議、論文、新聞、學習資源及聯絡內容，並提供同一份即時資料給前端。當資料來源不可用，回傳 HTTP 503 並顯示明確錯誤，不顯示過期或已刪除的資料。沒有每日同步、每日重新部署或備用靜態內容檔。
 
 ## Cloudflare Pages 設定
 
-使用 Git integration，連接本 GitHub 組織的儲存庫。先在遷移分支驗收；正式分支及舊 GitHub Pages 發布順序在驗收後確認。不先建立無法改成 Git integration 的 Direct Upload 專案。
+使用已建立的 Direct Upload 專案 csrg-tw，部署固定網址不綁 GitHub 儲存庫擁有者。先在遷移分支建置及驗收，正式部署使用 wrangler pages deploy dist --project-name csrg-tw --branch main。正式分支及舊 GitHub Pages 切換順序在驗收後確認。
 
 Framework preset: None。Build command: node scripts/build.mjs。Build output directory: dist。Pages Functions 位於根目錄 functions/。部署僅包含必要網頁資產、PDF、驗證檔及 sitemap，不會把測試、文件或其他原始碼目錄當成靜態網站發布。
 
@@ -35,8 +35,8 @@ Framework preset: None。Build command: node scripts/build.mjs。Build output di
 
 ## Google 搜尋銜接
 
-保留現有 GitHub Pages main 及舊驗證檔、sitemap、canonical。Cloudflare 預覽保留舊 canonical 並設 noindex。正式網址確定且驗收成功後，更新新站 canonical 及 sitemap、移除靜態網站 noindex 並驗證 Search Console。舊站首頁保留立即 meta refresh 轉址，舊 PDF 連結保留；不得先關閉舊站。提交新 sitemap 並監控收錄。Google 搜尋正式切換尚未執行。
+保留現有 GitHub Pages main 及驗證檔。遷移分支的 canonical 及 sitemap 已指向 csrg-tw.pages.dev，仍保留 noindex，待正式資料授權及驗收成功才移除 noindex 並驗證 Search Console。舊站首頁保留立即 meta refresh 轉址，舊 PDF 連結保留；不得先關閉舊站。提交新 sitemap 並監控收錄。Google 搜尋正式切換尚未執行。
 
 ## 搜尋與分享設定
 
-網站設定工作表可管理搜尋標題、搜尋網站名稱、搜尋網站別名、社群分享標題、社群分享摘要、社群分享圖片網址。未填寫的選填欄使用原網站名稱／介紹；分享圖片留空時不輸出圖片標記。網站名稱和 Organization 結構化資料、canonical、Open Graph 與 favicon 由 Pages 產生。預定正式網址為 https://csrg-tw.pages.dev/；目前遷移分支仍禁止搜尋收錄，須完成正式網站授權、驗收並同步 sitemap 後才移除正式站 noindex。Google 實際搜尋結果由其系統決定。
+網站設定工作表可管理搜尋標題、搜尋網站名稱、搜尋網站別名、社群分享標題、社群分享摘要、社群分享圖片網址。未填寫的選填欄使用原網站名稱／介紹；分享圖片留空時不輸出圖片標記。網站名稱和 Organization 結構化資料、canonical、Open Graph 與 favicon 由 Pages 產生。預定正式網址為 https://csrg-tw.pages.dev/；目前遷移分支仍禁止搜尋收錄，須完成正式網站授權及驗收後才移除正式站 noindex。Google 實際搜尋結果由其系統決定。

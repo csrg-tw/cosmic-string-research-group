@@ -1,5 +1,6 @@
 import { getSiteData } from "./api/site-data.js";
 import { CANONICAL, getSearchMetadata, jsonScript } from "./search-metadata.js";
+import { publicMarkup } from "./public-markup.js";
 
 // Deliver crawlable title and introduction, and embed the same data for client rendering.
 export async function onRequest(context) {
@@ -29,6 +30,13 @@ export async function onRequest(context) {
       rewriter.on("#"+id+"Heading",{element(el){el.setInnerContent(s[id+"Heading"]);}});
       rewriter.on('#nav a[href="#'+id+'"]',{element(el){el.setInnerContent(s[id+"Heading"]);}});
     }
+    for (const [id,html] of Object.entries(publicMarkup(data))) rewriter.on("#"+id,{element(el){el.setInnerContent(html,{html:true});}});
+    for (const [id,value] of Object.entries({joinText:s.join,researchButton:s.researchButton,joinButton:s.joinButton,footer:s.groupName+"・"+s.affiliation})) rewriter.on("#"+id,{element(el){el.setInnerContent(value);}});
+    if (s.email) rewriter.on("#joinMail",{element(el){el.removeAttribute("hidden");el.setAttribute("href","mailto:"+s.email);el.setInnerContent(s.mailButton);}});
+    rewriter.on("#siteContent",{element(el){el.removeAttribute("hidden");}});
+    rewriter.on("#siteStatus",{element(el){el.setAttribute("hidden","");}});
+    rewriter.on("#nav",{element(el){el.removeAttribute("hidden");}});
+    // Keep noindex during the migration verification; remove it only after a successful live cutover.
     return rewriter.transform(new Response(original.body,{status:original.status,headers}));
   } catch (_) {
     headers.set("retry-after","60");
