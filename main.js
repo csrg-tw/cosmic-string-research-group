@@ -1,4 +1,4 @@
-// 依 data.js 的內容產生網頁，一般不需要修改這個檔案
+// Render the static snapshot immediately and refresh the four website data sections from Google Sheets.
 (function () {
   const $ = (id) => document.getElementById(id);
   const esc = (s) =>
@@ -20,7 +20,8 @@
   const empty = '<p class="empty">尚待更新</p>';
 
   // 成員（依組別）
-  $("memberList").innerHTML = SITE.members
+  function renderMembers(members) {
+    $("memberList").innerHTML = members
     .map(
       (g) => `<h3 class="group-title">${esc(g.group)}</h3>${
         g.people.length
@@ -41,6 +42,8 @@
       }`
     )
     .join("");
+  }
+  renderMembers(SITE.members);
 
   // 例行 Meeting
   const meetingSchedule = (schedule) =>
@@ -56,8 +59,9 @@
       })
       .join("");
 
-  $("meetingList").innerHTML = SITE.meetings.length
-    ? SITE.meetings
+  function renderMeetings(meetings) {
+    $("meetingList").innerHTML = meetings.length
+    ? meetings
         .map((m) => `<article class="card meeting">
           <h3>${esc(m.title)}</h3>
           <div class="meeting-schedule">${meetingSchedule(m.schedule)}</div>
@@ -68,9 +72,11 @@
         </article>`)
         .join("")
     : empty;
+  }
+  renderMeetings(SITE.meetings);
 
   // 論文：已發表按年份排列，準備中的研究獨立列出。
-  const publications = SITE.publications || [];
+  function renderPublications(publications) {
   const published = publications.filter((p) => p.status !== "in preparation" && Number.isInteger(p.year));
   const preparing = publications.filter((p) => p.status === "in preparation" || !Number.isInteger(p.year));
   const renderPublication = (p) => {
@@ -95,6 +101,8 @@
     pubGroups.push(`<div class="pub-year pub-pending"><ol>${preparing.map(renderPublication).join("")}</ol></div>`);
   }
   $("pubList").innerHTML = pubGroups.length ? pubGroups.join("") : empty;
+  }
+  renderPublications(SITE.publications || []);
 
   // 學習資源：檔案確實部署成功才公開連結；避免 404
   const notes = SITE.notes || [];
@@ -428,9 +436,12 @@
   });
 
   // 最新消息
-  $("newsList").innerHTML = SITE.news.length
-    ? SITE.news.map((n) => `<li><time>${esc(n.date)}</time><span>${esc(n.text)}</span></li>`).join("")
+  function renderNews(news) {
+    $("newsList").innerHTML = news.length
+    ? news.map((n) => `<li><time>${esc(n.date)}</time><span>${esc(n.text)}</span></li>`).join("")
     : `<li class="empty">尚待更新</li>`;
+  }
+  renderNews(SITE.news);
 
   // 加入我們、聯絡
   $("joinText").textContent = SITE.join;
@@ -448,6 +459,34 @@
     .join("");
 
   $("footer").textContent = `© ${new Date().getFullYear()} ${SITE.groupName}・${SITE.affiliation}`;
+
+  // Keep the snapshot available if the live data service cannot be reached.
+  async function refreshSiteData() {
+    document.documentElement.dataset.siteData = "snapshot";
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+      const response = await fetch(new URL("api/site-data", document.baseURI), {
+        signal: controller.signal, cache: "no-store", headers: { Accept: "application/json" },
+      });
+      if (!response.ok) throw new Error("Live data unavailable");
+      const data = await response.json();
+      if (data.source !== "google-sheets" ||
+          !["members", "meetings", "publications", "news"].every(k => Array.isArray(data[k]))) {
+        throw new Error("Unexpected live data");
+      }
+      renderMembers(data.members);
+      renderMeetings(data.meetings);
+      renderPublications(data.publications);
+      renderNews(data.news);
+      document.documentElement.dataset.siteData = "live";
+    } catch (_) {
+      $("footer").textContent += "・資料暫用既有版本";
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  void refreshSiteData();
 
   // 手機選單
   const btn = $("menuBtn"), nav = $("nav");
