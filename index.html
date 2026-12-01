@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>宇宙弦研究小組｜國立臺灣大學 物理學系</title>
-  <meta name="description" content="國立臺灣大學物理學系宇宙弦研究小組，研究宇宙弦的形成、網路演化、重力波訊號與宇宙微波背景觀測限制。" />
+  <title>研究小組網站</title>
+  <meta name="description" content="" />
   <link rel="canonical" href="https://ntu-physics-research-group.github.io/cosmic-string-research-group/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,20 +15,22 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a href="#top" class="brand" id="brand"></a>
-      <button class="menu-btn" id="menuBtn" aria-label="開啟選單" aria-expanded="false">☰</button>
-      <nav id="nav">
-        <a href="#research">研究方向</a>
-        <a href="#members">成員</a>
-        <a href="#meetings">例行 Meeting</a>
-        <a href="#publications">論文發表</a>
-        <a href="#notes" id="notesNav">學習資源</a>
-        <a href="#news">最新消息</a>
-        <a href="#join">加入我們</a>
-        <a href="#contact">聯絡資訊</a>
+      <button class="menu-btn" id="menuBtn" hidden aria-label="開啟選單" aria-expanded="false">☰</button>
+      <nav id="nav" hidden>
+        <a href="#research"></a>
+        <a href="#members"></a>
+        <a href="#meetings"></a>
+        <a href="#publications"></a>
+        <a href="#notes" id="notesNav"></a>
+        <a href="#news"></a>
+        <a href="#join"></a>
+        <a href="#contact"></a>
       </nav>
     </div>
   </header>
 
+  <div class="wrap section" id="siteStatus" role="status">正在載入網站資料…</div>
+  <div id="siteContent" hidden>
   <main id="top">
     <section class="hero">
       <div class="wrap">
@@ -38,117 +40,68 @@
         <p class="tagline" id="tagline"></p>
         <p class="intro" id="intro"></p>
         <div class="hero-actions">
-          <a class="btn primary" href="#research">認識我們的研究</a>
-          <a class="btn" href="#join">加入我們</a>
+          <a class="btn primary" id="researchButton" href="#research"></a>
+          <a class="btn" id="joinButton" href="#join"></a>
         </div>
       </div>
     </section>
 
     <section id="research" class="section">
       <div class="wrap">
-        <h2>研究方向</h2>
+        <h2 id="researchHeading"></h2>
         <div class="grid cards" id="researchList"></div>
 
-        <figure class="research-visual">
-          <a href="https://commons.wikimedia.org/wiki/File:Cosmic_strings_evolution_during_the_expansion_of_the_Universe.webm" target="_blank" rel="noopener noreferrer">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Cosmic_strings_evolution_during_the_expansion_of_the_Universe.webm/1280px--Cosmic_strings_evolution_during_the_expansion_of_the_Universe.webm.jpg"
-              alt="膨脹宇宙中的 Nambu–Goto 宇宙弦網路數值模擬"
-              loading="lazy"
-            />
-          </a>
-          <figcaption>
-            <strong>宇宙弦數值模擬。</strong>
-            Nambu–Goto cosmic string network in an expanding Universe.
-            Image: <a href="https://commons.wikimedia.org/wiki/User:Eatdirt" target="_blank" rel="noopener noreferrer">Chris Ringeval</a>,
-            via <a href="https://commons.wikimedia.org/wiki/File:Cosmic_strings_evolution_during_the_expansion_of_the_Universe.webm" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>,
-            licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
-          </figcaption>
-        </figure>
+        <figure class="research-visual" id="researchVisual" hidden></figure>
       </div>
     </section>
 
     <section id="members" class="section alt">
       <div class="wrap">
-        <h2>成員</h2>
+        <h2 id="membersHeading"></h2>
         <div id="memberList"></div>
       </div>
     </section>
 
     <section id="meetings" class="section">
       <div class="wrap">
-        <h2>例行 Meeting</h2>
+        <h2 id="meetingsHeading"></h2>
         <div class="grid meetings" id="meetingList"></div>
       </div>
     </section>
 
     <section id="publications" class="section alt">
       <div class="wrap">
-        <h2>論文發表</h2>
+        <h2 id="publicationsHeading"></h2>
         <div id="pubList"></div>
       </div>
     </section>
 
     <section id="notes" class="section">
       <div class="wrap">
-        <h2>學習資源</h2>
-        <div class="resource-tabs" role="tablist" aria-label="學習資源分類">
-          <button type="button" class="resource-tab" role="tab" id="resource-tab-notes" aria-selected="true" aria-controls="resource-panel-notes" tabindex="0">學習筆記</button>
-          <button type="button" class="resource-tab" role="tab" id="resource-tab-tools" aria-selected="false" aria-controls="resource-panel-tools" tabindex="-1">線上工具</button>
-          <button type="button" class="resource-tab" role="tab" id="resource-tab-software" aria-selected="false" aria-controls="resource-panel-software" tabindex="-1">分析軟體</button>
-          <button type="button" class="resource-tab" role="tab" id="resource-tab-programs" aria-selected="false" aria-controls="resource-panel-programs" tabindex="-1">觀測計畫</button>
-          <button type="button" class="resource-tab" role="tab" id="resource-tab-observations" aria-selected="false" aria-controls="resource-panel-observations" tabindex="-1">觀測資料</button>
-          <button type="button" class="resource-tab" role="tab" id="resource-tab-sky" aria-selected="false" aria-controls="resource-panel-sky" tabindex="-1">天文視覺化</button>
-          <button type="button" class="resource-tab" role="tab" id="resource-tab-literature" aria-selected="false" aria-controls="resource-panel-literature" tabindex="-1">文獻檢索</button>
-        </div>
-        <div class="resource-panel" role="tabpanel" id="resource-panel-notes" aria-labelledby="resource-tab-notes">
-          <div class="grid notes" id="noteList"></div>
-        </div>
-        <div class="resource-panel" role="tabpanel" id="resource-panel-tools" aria-labelledby="resource-tab-tools" hidden>
-          <div class="resource-list" id="resourceList-tools"></div>
-          <button class="resource-more" type="button" id="resourceMore-tools" hidden></button>
-        </div>
-        <div class="resource-panel" role="tabpanel" id="resource-panel-software" aria-labelledby="resource-tab-software" hidden>
-          <div class="resource-list" id="resourceList-software"></div>
-          <button class="resource-more" type="button" id="resourceMore-software" hidden></button>
-        </div>
-        <div class="resource-panel" role="tabpanel" id="resource-panel-programs" aria-labelledby="resource-tab-programs" hidden>
-          <div class="resource-list" id="resourceList-programs"></div>
-          <button class="resource-more" type="button" id="resourceMore-programs" hidden></button>
-        </div>
-        <div class="resource-panel" role="tabpanel" id="resource-panel-observations" aria-labelledby="resource-tab-observations" hidden>
-          <div class="resource-list" id="resourceList-observations"></div>
-          <button class="resource-more" type="button" id="resourceMore-observations" hidden></button>
-        </div>
-        <div class="resource-panel" role="tabpanel" id="resource-panel-sky" aria-labelledby="resource-tab-sky" hidden>
-          <div class="resource-list" id="resourceList-sky"></div>
-          <button class="resource-more" type="button" id="resourceMore-sky" hidden></button>
-        </div>
-        <div class="resource-panel" role="tabpanel" id="resource-panel-literature" aria-labelledby="resource-tab-literature" hidden>
-          <div class="resource-list" id="resourceList-literature"></div>
-          <button class="resource-more" type="button" id="resourceMore-literature" hidden></button>
-        </div>
+        <h2 id="notesHeading"></h2>
+        <div class="resource-tabs" id="resourceTabs" role="tablist" aria-label="學習資源分類"></div>
+        <div id="resourcePanels"></div>
       </div>
     </section>
 
     <section id="news" class="section alt">
       <div class="wrap">
-        <h2>最新消息</h2>
+        <h2 id="newsHeading"></h2>
         <ul class="news" id="newsList"></ul>
       </div>
     </section>
 
     <section id="join" class="section">
       <div class="wrap narrow">
-        <h2>加入我們</h2>
+        <h2 id="joinHeading"></h2>
         <p id="joinText"></p>
-        <a class="btn primary" id="joinMail">來信洽詢</a>
+        <a class="btn primary" id="joinMail" hidden></a>
       </div>
     </section>
 
     <section id="contact" class="section alt">
       <div class="wrap">
-        <h2>聯絡資訊</h2>
+        <h2 id="contactHeading"></h2>
         <dl class="contact" id="contactList"></dl>
       </div>
     </section>
@@ -158,7 +111,8 @@
     <div class="wrap" id="footer"></div>
   </footer>
 
-  <script src="data.js?v=20261027-research-numbers"></script>
-  <script src="main.js?v=sheets-migration"></script>
+  </div>
+  <script type="application/json" id="site-data"></script>
+  <script src="main.js?v=all-sheets-content"></script>
 </body>
 </html>

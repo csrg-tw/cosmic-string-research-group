@@ -172,3 +172,6 @@ nav a:hover { color: var(--accent); }
   .resource-tab { padding: 9px 2px; }
   .resource-list { grid-template-columns: 1fr; }
 }
+
+/* Keep loading/error states and user-hidden content out of the layout. */
+[hidden] { display: none !important; }
