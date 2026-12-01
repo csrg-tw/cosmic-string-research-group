@@ -103,6 +103,12 @@ export const SETTING_KEYS = {
   "tagline": "標語",
   "intro": "網站介紹",
   "description": "搜尋摘要",
+  "searchTitle": "搜尋標題",
+  "searchName": "搜尋網站名稱",
+  "searchAlternateName": "搜尋網站別名",
+  "shareTitle": "社群分享標題",
+  "shareDescription": "社群分享摘要",
+  "shareImage": "社群分享圖片網址",
   "researchHeading": "研究方向標題",
   "membersHeading": "成員標題",
   "meetingsHeading": "例行會議標題",
@@ -175,7 +181,7 @@ export function mapValueRanges(valueRanges) {
   const rawSettings = uniqueMap(settingRows,0);
   const settings = Object.fromEntries(Object.entries(SETTING_KEYS).map(([key,label]) => [key, rawSettings.get(label)?.[1] || ""]));
   required(settings.groupName); required(settings.affiliation);
-  for (const key of ["github","imageUrl","imageLink","imageAuthorLink","imageSourceLink","imageLicenseLink"]) settings[key] = webLink(settings[key]);
+  for (const key of ["shareImage","github","imageUrl","imageLink","imageAuthorLink","imageSourceLink","imageLicenseLink"]) settings[key] = webLink(settings[key]);
   const news = newsRows.map(([date,message]) => ({ date:newsDate(date), text:required(message) })).sort((a,b)=>b.date.localeCompare(a.date));
   const groups = new Map([...uniqueMap(ordered(groupRows,1),0).keys()].map(name=>[name,[]]));
   for (const [name,group,role,topic,advisor,office,email,rank,topicLabel] of ordered(memberRows,7)) {

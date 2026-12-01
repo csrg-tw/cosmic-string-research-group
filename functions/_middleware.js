@@ -1,4 +1,5 @@
 import { getSiteData } from "./api/site-data.js";
+import { CANONICAL, getSearchMetadata, jsonScript } from "./search-metadata.js";
 
 // Deliver crawlable title and introduction, and embed the same data for client rendering.
 export async function onRequest(context) {
@@ -11,13 +12,22 @@ export async function onRequest(context) {
   try {
     const data=await getSiteData(context.env);
     const s=data.settings;
-    const serialized=JSON.stringify(data).replace(/[<>&\u2028\u2029]/g,char=>"\\u"+char.charCodeAt(0).toString(16).padStart(4,"0"));
+    const seo=getSearchMetadata(data);
     const rewriter=new HTMLRewriter()
-      .on("title",{element(el){el.setInnerContent(s.groupName+"｜"+s.affiliation);}})
-      .on('meta[name="description"]',{element(el){el.setAttribute("content",s.description);}})
-      .on("#site-data",{element(el){el.setInnerContent(serialized,{html:true});}});
-    for (const id of ["groupName","groupNameEn","affiliation","tagline","intro"]) {
-      rewriter.on("#"+id,{element(el){el.setInnerContent(s[id]);}});
+      .on("title",{element(el){el.setInnerContent(seo.title);}})
+      .on('meta[name="description"]',{element(el){el.setAttribute("content",seo.description);}})
+      .on('link[rel="canonical"]',{element(el){el.setAttribute("href",CANONICAL);}})
+      .on("#search-structured-data",{element(el){el.setInnerContent(jsonScript(seo.structured),{html:true});}})
+      .on("#site-data",{element(el){el.setInnerContent(jsonScript(data),{html:true});}});
+    const tags={"og:site_name":seo.name,"og:title":seo.shareTitle,"og:description":seo.shareDescription,"og:url":CANONICAL};
+    for (const [name,content] of Object.entries(tags)) rewriter.on('meta[property="'+name+'"]',{element(el){el.setAttribute("content",content);}});
+    for (const [name,content] of Object.entries({"twitter:title":seo.shareTitle,"twitter:description":seo.shareDescription,"twitter:card":seo.shareImage?"summary_large_image":"summary"})) rewriter.on('meta[name="'+name+'"]',{element(el){el.setAttribute("content",content);}});
+    if (seo.shareImage) rewriter.on("head",{element(el){el.append('<meta property="og:image" content="'+seo.shareImage.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c])+'" />',{html:true});}});
+    for (const id of ["groupName","groupNameEn","affiliation","tagline","intro"]) rewriter.on("#"+id,{element(el){el.setInnerContent(s[id]);}});
+    rewriter.on("#brand",{element(el){el.setInnerContent(s.groupName);}});
+    for (const id of ["research","members","meetings","publications","notes","news","join","contact"]) {
+      rewriter.on("#"+id+"Heading",{element(el){el.setInnerContent(s[id+"Heading"]);}});
+      rewriter.on('#nav a[href="#'+id+'"]',{element(el){el.setInnerContent(s[id+"Heading"]);}});
     }
     return rewriter.transform(new Response(original.body,{status:original.status,headers}));
   } catch (_) {

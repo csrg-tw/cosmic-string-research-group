@@ -93,7 +93,7 @@
 
   const anchor = (url,label) => url ? '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>' : esc(label);
   function renderSettings(s) {
-    document.title = s.groupName+"｜"+s.affiliation;
+    document.title = s.searchTitle || s.groupName+"｜"+s.affiliation;
     document.querySelector('meta[name="description"]').setAttribute("content",s.description);
     for (const id of ["affiliation","groupName","groupNameEn","tagline","intro"]) $(id).textContent=s[id];
     $("brand").textContent=s.groupName;
