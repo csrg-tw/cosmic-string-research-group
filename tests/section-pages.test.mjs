@@ -13,6 +13,8 @@ test("Single page retains every section and its navigation anchor",()=>{
  for(const section of SECTIONS){
    assert.ok(template.includes('href="#'+section+'"'));
    assert.ok(template.includes('id="'+section+'"'));
+   assert.ok(template.includes('aria-labelledby="'+section+'Heading"'));
+   assert.ok(template.includes('id="'+section+'Heading"'));
  }
 });
 test("Former section routes redirect to the same page anchors",async()=>{
@@ -35,4 +37,21 @@ test("Sitemap lists the canonical homepage only; HTML is indexable",()=>{
  assert.ok(sitemap.includes("<loc>"+CANONICAL+"</loc>"));
  assert.ok(read("robots.txt").includes("Sitemap: "+CANONICAL+"sitemap.xml"));
  assert.equal(read("_headers").trim(),"/api/*\n  X-Robots-Tag: noindex");
+});
+
+test("Homepage metadata describes existing sections without creating indexable duplicate pages",()=>{
+ const graph=getSearchMetadata(data).structured["@graph"];
+ const home=graph.find(n=>n["@type"]==="WebPage");
+ const org=graph.find(n=>n["@type"]==="Organization");
+ assert.equal(home.url,CANONICAL);
+ assert.equal(home.mainEntity["@id"],org["@id"]);
+ assert.deepEqual(home.hasPart.map(n=>n.url),SECTIONS.map(id=>CANONICAL+"#"+id));
+ for (const part of home.hasPart) {
+  const id=part.url.split("#")[1];
+  assert.equal(part["@type"],"WebPageElement");
+  assert.equal(part.name,settings[id+"Heading"]);
+  assert.equal(part.isPartOf["@id"],home["@id"]);
+ }
+ assert.deepEqual(org.logo,{ "@type":"ImageObject",url:CANONICAL+"favicon.svg",width:128,height:128});
+ assert.ok(read("favicon.svg").includes('width="128" height="128"'));
 });

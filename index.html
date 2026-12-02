@@ -29,7 +29,7 @@
     <div class="wrap topbar-inner">
       <a href="#top" class="brand" id="brand"></a>
       <button class="menu-btn" id="menuBtn" hidden aria-label="開啟選單" aria-expanded="false">☰</button>
-      <nav id="nav" hidden>
+      <nav id="nav" aria-label="網站導覽" hidden>
         <a href="#research"></a>
         <a href="#members"></a>
         <a href="#meetings"></a>
@@ -59,7 +59,7 @@
       </div>
     </section>
 
-    <section id="research" class="section">
+    <section id="research" aria-labelledby="researchHeading" class="section">
       <div class="wrap">
         <h2 id="researchHeading"></h2>
         <div class="grid cards" id="researchList"></div>
@@ -68,28 +68,28 @@
       </div>
     </section>
 
-    <section id="members" class="section alt">
+    <section id="members" aria-labelledby="membersHeading" class="section alt">
       <div class="wrap">
         <h2 id="membersHeading"></h2>
         <div id="memberList"></div>
       </div>
     </section>
 
-    <section id="meetings" class="section">
+    <section id="meetings" aria-labelledby="meetingsHeading" class="section">
       <div class="wrap">
         <h2 id="meetingsHeading"></h2>
         <div class="grid meetings" id="meetingList"></div>
       </div>
     </section>
 
-    <section id="publications" class="section alt">
+    <section id="publications" aria-labelledby="publicationsHeading" class="section alt">
       <div class="wrap">
         <h2 id="publicationsHeading"></h2>
         <div id="pubList"></div>
       </div>
     </section>
 
-    <section id="notes" class="section">
+    <section id="notes" aria-labelledby="notesHeading" class="section">
       <div class="wrap">
         <h2 id="notesHeading"></h2>
         <div class="resource-tabs" id="resourceTabs" role="tablist" aria-label="學習資源分類"></div>
@@ -97,14 +97,14 @@
       </div>
     </section>
 
-    <section id="news" class="section alt">
+    <section id="news" aria-labelledby="newsHeading" class="section alt">
       <div class="wrap">
         <h2 id="newsHeading"></h2>
         <ul class="news" id="newsList"></ul>
       </div>
     </section>
 
-    <section id="join" class="section">
+    <section id="join" aria-labelledby="joinHeading" class="section">
       <div class="wrap">
         <h2 id="joinHeading"></h2>
         <p id="joinText"></p>
@@ -112,7 +112,7 @@
       </div>
     </section>
 
-    <section id="contact" class="section alt">
+    <section id="contact" aria-labelledby="contactHeading" class="section alt">
       <div class="wrap">
         <h2 id="contactHeading"></h2>
         <dl class="contact" id="contactList"></dl>

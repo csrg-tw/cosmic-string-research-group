@@ -31,15 +31,21 @@ export function getSearchMetadata(data,section=null) {
     {"@type":"WebSite","@id":CANONICAL+"#website",url:CANONICAL,name,description,inLanguage:"zh-Hant",
       ...(alternateName.length?{alternateName:[...new Set(alternateName)]}:{}),publisher:{"@id":CANONICAL+"#group"}},
     {"@type":"Organization","@id":CANONICAL+"#group",name:s.groupName,
-      ...(s.groupNameEn?{alternateName:s.groupNameEn}:{}),description:s.intro,url:CANONICAL,
+      ...(alternateName.length?{alternateName:[...new Set(alternateName)]}:{}),description:s.intro,url:CANONICAL,
+      logo:{"@type":"ImageObject",url:CANONICAL+"favicon.svg",width:128,height:128},
       parentOrganization:{"@type":"Organization",name:s.affiliation},
-      ...(s.address?{address:s.address}:{}),...(s.email?{email:s.email}:{}),
+      ...(s.address?{address:s.address}:{}),...(s.email?{email:s.email}:{}),...(s.phone?{telephone:s.phone}:{}),
       ...(s.github?{sameAs:[s.github]}:{}),
-      ...(data.members?.length?{member:data.members.flatMap(g=>g.people.map(p=>({"@type":"Person",name:p.name,...(p.role?{jobTitle:p.role}:{})})))}:{}),
+      ...(data.members?.length?{member:data.members.flatMap(g=>g.people.map(p=>({"@type":"Person",name:p.name,...(p.role?{jobTitle:p.role}:{}),...(p.topic?{knowsAbout:p.topic}:{}),...(p.website?{url:p.website}:{})})))}:{}),
       ...(data.research?.length?{knowsAbout:data.research.map(r=>r.title)}:{})}
   ];
   const home={title,name,description,url:CANONICAL,shareTitle:s.shareTitle||title,shareDescription:s.shareDescription||description,shareImage:s.shareImage,structured:{"@context":"https://schema.org","@graph":graph}};
-  if (!SECTIONS.includes(section)) return home;
+  if (!SECTIONS.includes(section)) {
+    const pageId=CANONICAL+"#webpage";
+    const parts=SECTIONS.filter(id=>s[id+"Heading"]).map(id=>({"@type":"WebPageElement","@id":CANONICAL+"#"+id,url:CANONICAL+"#"+id,name:s[id+"Heading"],isPartOf:{"@id":pageId}}));
+    graph.push({"@type":"WebPage","@id":pageId,url:CANONICAL,name:title,description,inLanguage:"zh-Hant",isPartOf:{"@id":CANONICAL+"#website"},mainEntity:{"@id":CANONICAL+"#group"},...(parts.length?{hasPart:parts}:{})});
+    return home;
+  }
   const label=s[section+"Heading"];
   const pageUrl=CANONICAL+section+"/";
   const pageTitle=label+"｜"+s.groupName;
