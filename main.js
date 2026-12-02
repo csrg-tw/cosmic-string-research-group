@@ -215,6 +215,33 @@
     document.documentElement.dataset.siteData="live";
     initVisualMotion();
     initFieldControls();
+    initLabTabs();
+  }
+  function initLabTabs() {
+    const tabs=[...document.querySelectorAll(".visual-lab-tabs [role=tab]")];
+    if(!tabs.length)return;
+    const activate=(index,focus=false)=>{
+      tabs.forEach((tab,i)=>{
+        const selected=i===index;
+        tab.setAttribute("aria-selected",String(selected));
+        tab.tabIndex=selected?0:-1;
+        const panel=$(tab.getAttribute("aria-controls"));
+        if(panel)panel.hidden=!selected;
+      });
+      if(focus)tabs[index].focus();
+    };
+    tabs.forEach((tab,index)=>{
+      tab.addEventListener("click",()=>activate(index));
+      tab.addEventListener("keydown",event=>{
+        let next;
+        if(event.key==="ArrowRight")next=(index+1)%tabs.length;
+        else if(event.key==="ArrowLeft")next=(index+tabs.length-1)%tabs.length;
+        else if(event.key==="Home")next=0;
+        else if(event.key==="End")next=tabs.length-1;
+        else return;
+        event.preventDefault();activate(next,true);
+      });
+    });
   }
   function initFieldControls() {
     const hero=document.querySelector(".hero"), dialog=$("skyDialog"), open=$("openSky"), close=$("closeSky"), button=$("motionToggle");

@@ -8,16 +8,16 @@ const tau=2*Math.PI,STOPS=[0,.48,.76,1],COLORS=[[112,182,229],[195,223,233],[237
 function lengthColor(length,alpha){const f=Math.max(0,Math.min(1,Math.log(Math.max(length,1e-9)/.15)/Math.log(8/.15)));let i=0;while(i<2&&f>STOPS[i+1])i++;const t=(f-STOPS[i])/(STOPS[i+1]-STOPS[i]);return "rgba("+COLORS[i].map((v,k)=>Math.round(v+(COLORS[i+1][k]-v)*t)).join(",")+","+alpha+")";}
 function createGeometry(){
  const rnd=randomGenerator(34907021),rand=(a,b)=>a+(b-a)*rnd(),curves=[];
- for(let i=0;i<23;i++)curves.push({loop:false,angle:rand(0,Math.PI),depth:rand(-.9,1),offset:rand(-.97,.97),phase:rand(0,tau),amp:rand(.10,.27),freq:rand(.9,2.3),fine:rand(.035,.085),speed:rand(.27,.63)*(rnd()<.5?-1:1),bend:rand(-.40,.40),size:rand(3.6,4.8)});
- for(let i=0;i<23;i++)curves.push({loop:true,angle:rand(0,tau),depth:rand(-1,1),x:rand(-1.32,1.32),y:rand(-.98,.98),phase:rand(0,tau),radius:rand(.05,.25),tilt:rand(.4,1.35),speed:rand(.38,.75),spin:rand(-.5,.5)});
+ for(let i=0;i<19;i++)curves.push({loop:false,angle:rand(0,Math.PI),depth:rand(-.9,1),offset:rand(-.97,.97),phase:rand(0,tau),amp:rand(.15,.39),freq:rand(.7,2.2),fine:rand(.035,.10),speed:rand(.27,.63)*(rnd()<.5?-1:1),bend:rand(-.40,.40),size:rand(3.6,4.8)});
+ for(let i=0;i<34;i++)curves.push({loop:true,angle:rand(0,tau),depth:rand(-1,1),x:rand(-1.32,1.32),y:rand(-.98,.98),phase:rand(0,tau),radius:rand(.08,.35),tilt:rand(.38,1.5),speed:rand(.38,.75),spin:rand(-.5,.5),mode:1+Math.floor(rnd()*3)});
  return curves.sort((a,b)=>a.depth-b.depth);
 }
 const featured=[{loop:true,angle:.5,depth:.45,x:-.33,y:.13,phase:.4,radius:.38,tilt:.95,speed:1.5,spin:.22,featured:true},{loop:true,angle:2,depth:.68,x:.65,y:-.39,phase:2.2,radius:.22,tilt:1.2,speed:2.1,spin:-.21,featured:true}];
 function point(c,u,t){
  if(c.loop){
   // A sum of two oppositely travelling unit-speed harmonics in different planes.
-  const a=tau*u-c.phase-t*c.speed,b=2*(tau*u+c.phase+t*c.speed),r=c.radius;
-  const x=.5*r*(Math.cos(a)+.5*Math.cos(b)),y=.5*r*(Math.sin(a)+.5*Math.sin(b)*Math.cos(c.tilt)),z=.25*r*Math.sin(b)*Math.sin(c.tilt);
+  const mode=c.mode||2,a=tau*u-c.phase-t*c.speed,b=mode*(tau*u+c.phase+t*c.speed),r=c.radius;
+  const x=.5*r*(Math.cos(a)+Math.cos(b)/mode),y=.5*r*(Math.sin(a)+Math.sin(b)*Math.cos(c.tilt)/mode),z=.5*r*Math.sin(b)*Math.sin(c.tilt)/mode;
   const rot=c.angle+.12*Math.sin(t*.32+c.phase),cr=Math.cos(rot),sr=Math.sin(rot);
   return [c.x+.04*Math.sin(t*.31+c.phase)+x*cr-y*sr,c.y+.03*Math.cos(t*.35+c.phase)+x*sr+y*cr,z+c.depth*.35];
  }
@@ -38,8 +38,8 @@ window.initStringNetwork=function(figure){
   if(!cssWidth||!cssHeight)return;
   const w=cssWidth,h=cssHeight,t=elapsed,scale=Math.min(w/2.48,h/1.92)*(zoom?2.8:1);
   const center=zoom?featured[0]:{x:0,y:0};
-  const tilt=.27,yaw=.12+.08*Math.sin(t*.18),cy=Math.cos(yaw),sy=Math.sin(yaw);
-  const project=p=>{const x=p[0]-center.x,y=p[1]-center.y,z=p[2];return [w*.5+(cy*x+sy*z)*scale,h*.5+(y*Math.cos(tilt)-(z*cy-x*sy)*Math.sin(tilt))*scale];};
+  const tilt=.34,yaw=.22+.13*Math.sin(t*.18),cy=Math.cos(yaw),sy=Math.sin(yaw);
+  const project=p=>{const x=p[0]-center.x,y=p[1]-center.y,z=p[2],vx=cy*x+sy*z,vz=z*cy-x*sy,vy=y*Math.cos(tilt)-vz*Math.sin(tilt),depth=y*Math.sin(tilt)+vz*Math.cos(tilt),perspective=3.9/(3.9-depth*.38);return [w*.5+vx*scale*perspective,h*.5+vy*scale*perspective];};
   ctx.clearRect(0,0,w,h);ctx.fillStyle="#101a25";ctx.fillRect(0,0,w,h);ctx.lineCap="round";ctx.lineJoin="round";
   const gridStep=zoom?22:32;
   // The expanding signal deforms a faint reference grid in the close-up only.
@@ -63,7 +63,7 @@ window.initStringNetwork=function(figure){
    }
   }
   const activeCurves=zoom?[featured[0]]:[...curves,...featured];
-  if(waves)(zoom?[featured[0]]:featured).forEach(fronts);
+  if(waves)(zoom?[featured[0]]:[featured[0]]).forEach(fronts);
   for(const c of activeCurves){
     const depth=(c.depth+1)/2,count=c.loop?170:190;let len=0,prev=null;
     ctx.beginPath();
@@ -73,7 +73,7 @@ window.initStringNetwork=function(figure){
     if(c.featured){ctx.strokeStyle="#0d1622";ctx.lineWidth=zoom?5:3.3;ctx.stroke();}
     ctx.lineWidth=c.featured?(zoom?2.35:1.8):(.46+.55*depth);ctx.strokeStyle=lengthColor(len,alpha);ctx.stroke();
   }
-  if(zoom){ctx.font="11px system-ui";ctx.fillStyle="#b9c8d7";ctx.textAlign="left";ctx.fillText("Oscillating loop",12,20);}
+  if(zoom){ctx.font="11px system-ui";ctx.fillStyle="#b9c8d7";ctx.textAlign="left";ctx.fillText("Cosmic string loop",12,20);}
   canvas.dataset.frame=String(Math.round(elapsed*1000));canvas.dataset.colorMode="arc-length";canvas.dataset.waves=String(waves);canvas.dataset.view=zoom?"loop":"network";
  }
  function active(){return visible&&!document.hidden&&!isPaused();}

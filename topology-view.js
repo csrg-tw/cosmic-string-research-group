@@ -9,6 +9,13 @@ const ctx=canvas.getContext("2d"),cell=$("topologyCell"),copies=$("topologyCopie
 if(!ctx)return;
 const axes=[...document.querySelectorAll(".topology-options [data-axis]")],motion=matchMedia("(prefers-reduced-motion: reduce)");
 const tau=2*Math.PI,unit=(axis,sign=1)=>Array.from({length:3},(_,i)=>i===axis?sign:0),add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,s)=>a.map(v=>v*s),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+// A deterministic periodic scalar field on the torus, sampled on each LSS.
+function hash(i,j,k,n){i=((i%n)+n)%n;j=((j%n)+n)%n;k=((k%n)+n)%n;let v=Math.imul(i+17,374761393)^Math.imul(j+31,668265263)^Math.imul(k+71,1274126177)^Math.imul(n,2246822519);v=Math.imul(v^(v>>>13),1274126177);return ((v^(v>>>16))>>>0)/4294967295*2-1;}
+const levels=[4,10,24].map(n=>({n,values:Float32Array.from({length:n*n*n},(_,i)=>hash(i%n,Math.floor(i/n)%n,Math.floor(i/(n*n)),n))}));
+function noise(x,y,z,level){const n=level.n,wrap=v=>((v%n)+n)%n;let a=x*n,b=y*n,c=z*n,i=Math.floor(a),j=Math.floor(b),k=Math.floor(c);const smooth=t=>t*t*(3-2*t),u=smooth(a-i),v=smooth(b-j),w=smooth(c-k),get=(dx,dy,dz)=>level.values[(wrap(k+dz)*n+wrap(j+dy))*n+wrap(i+dx)],mix=(a,b,t)=>a+(b-a)*t;return mix(mix(mix(get(0,0,0),get(1,0,0),u),mix(get(0,1,0),get(1,1,0),u),v),mix(mix(get(0,0,1),get(1,0,1),u),mix(get(0,1,1),get(1,1,1),u),v),w);}
+const textureSize=106,texture=document.createElement("canvas");texture.width=texture.height=textureSize;
+const textureCtx=texture.getContext("2d"),tex=textureCtx.createImageData(textureSize,textureSize);
+const texSamples=[];for(let j=0;j<textureSize;j++)for(let i=0;i<textureSize;i++){const x=(i+.5-textureSize/2)/(textureSize/2),y=(textureSize/2-j-.5)/(textureSize/2),d=1-x*x-y*y;if(d>0)texSamples.push([4*(j*textureSize+i),x,y,Math.sqrt(d)]);}
 const vertices=Array.from({length:8},(_,i)=>[i&1?.5:-.5,i&2?.5:-.5,i&4?.5:-.5]);
 const edges=[];for(let i=0;i<8;i++)for(const bit of [1,2,4])if(!(i&bit))edges.push([i,i|bit]);
 let yaw=.68,pitch=-.39,axis=0,showCopies=true,paused=motion.matches,visible=false,w=0,h=0,raf=0,last=0,drag=null,L=1.4;
@@ -18,6 +25,20 @@ function path(points,closed=false){ctx.beginPath();points.forEach((p,i)=>i?ctx.l
 function label(s,p,color="#bdcbd5",dx=0,dy=0,align="center"){ctx.font="11px system-ui";ctx.textAlign=align;ctx.textBaseline="middle";ctx.lineWidth=3;ctx.strokeStyle="#111d28";ctx.strokeText(s,p[0]+dx,p[1]+dy);ctx.fillStyle=color;ctx.fillText(s,p[0]+dx,p[1]+dy);}
 function spherePoint(center,a,b){return add(center,[Math.cos(b)*Math.cos(a),Math.sin(b),Math.cos(b)*Math.sin(a)]);}
 function ring(center,normalAxis,r,sign=1){let a=(normalAxis+1)%3,b=(normalAxis+2)%3;return Array.from({length:121},(_,i)=>{const t=i*tau/120,p=center.slice();p[a]+=r*Math.cos(t);p[b]+=r*Math.sin(t)*sign;return p;});}
+function drawSphereTexture(c,p,rad,main){
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const d=tex.data;d.fill(0);
+ for(const [idx,x,y,z] of texSamples){
+   const wy=cp*y+sp*z,vz=-sp*y+cp*z,wx=cy*x-sy*vz,wz=sy*x+cy*vz;
+   const xx=(c[0]+wx)/L,yy=(c[1]+wy)/L,zz=(c[2]+wz)/L;
+   const f=.58*noise(xx,yy,zz,levels[0])+.32*noise(xx,yy,zz,levels[1])+.18*noise(xx,yy,zz,levels[2]);
+   const t=Math.tanh(f*2.7),shade=.77+.23*z;
+   const rgb=t<0?[175+75*t,165+53*t,149-45*t]:[175+69*t,165-48*t,149-81*t];
+   d[idx]=rgb[0]*shade;d[idx+1]=rgb[1]*shade;d[idx+2]=rgb[2]*shade;d[idx+3]=(main?160:115)*Math.min(1,z*7);
+ }
+ textureCtx.putImageData(tex,0,0);
+ ctx.drawImage(texture,p[0]-rad,p[1]-rad,rad*2,rad*2);
+}
 function draw(){
  if(!w||!h)return;
  ctx.clearRect(0,0,w,h);ctx.fillStyle="#111d28";ctx.fillRect(0,0,w,h);
@@ -36,16 +57,14 @@ function draw(){
  function segment(points,color,width=1,hidden=false){path(points);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(hidden?[3,3]:[]);ctx.stroke();ctx.setLineDash([]);}
  function sphere(c,main){
    const p=P(c),rad=scale;
-   const grad=ctx.createRadialGradient(p[0]-rad*.25,p[1]-rad*.3,0,p[0],p[1],rad);
-   grad.addColorStop(0,main?"#7099b42b":"#8f9bb016");grad.addColorStop(1,main?"#4f78951c":"#8495aa08");
-   ctx.beginPath();ctx.arc(p[0],p[1],rad,0,tau);ctx.fillStyle=grad;ctx.fill();
+   drawSphereTexture(c,p,rad,main);
    for(let k=0;k<8;k++){
      const a=k*tau/8;const pts=Array.from({length:61},(_,i)=>spherePoint(c,a,-Math.PI/2+i*Math.PI/60));
-     for(let j=0;j<60;j++){const front=view(add(pts[j],mul(c,-1)))[2]>=0;segment([P(pts[j]),P(pts[j+1])],main?(front?"#81a8c161":"#81a8c121"):(front?"#91a8be3d":"#91a8be14"),.65);}
+     for(let j=0;j<60;j++){const front=view(add(pts[j],mul(c,-1)))[2]>=0;segment([P(pts[j]),P(pts[j+1])],main?(front?"#b9d1e052":"#81a8c115"):(front?"#c1cddd42":"#91a8be10"),.65);}
    }
    for(const b of [-Math.PI/3,-Math.PI/6,0,Math.PI/6,Math.PI/3]){
      const pts=Array.from({length:81},(_,i)=>spherePoint(c,i*tau/80,b));
-     for(let j=0;j<80;j++){const front=view(add(pts[j],mul(c,-1)))[2]>=0;segment([P(pts[j]),P(pts[j+1])],main?(front?"#81a8c161":"#81a8c121"):(front?"#91a8be3d":"#91a8be14"),.65);}
+     for(let j=0;j<80;j++){const front=view(add(pts[j],mul(c,-1)))[2]>=0;segment([P(pts[j]),P(pts[j+1])],main?(front?"#b9d1e052":"#81a8c115"):(front?"#c1cddd42":"#91a8be10"),.65);}
    }
    ctx.beginPath();ctx.arc(p[0],p[1],rad,0,tau);ctx.strokeStyle=main?"#a9c8dc":"#7794ab";ctx.lineWidth=main?1.2:.9;ctx.stroke();
  }

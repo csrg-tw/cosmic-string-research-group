@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow" />
   <title>研究小組網站</title>
   <meta name="description" content="" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261203-research-visuals" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261203-editorial-lab" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="" />
   <meta property="og:title" content="" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Regular.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-SemiBold.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Bold.css" />
-  <link rel="stylesheet" href="/style.css?v=20261203-research-visuals" />
+  <link rel="stylesheet" href="/style.css?v=20261203-editorial-lab" />
 </head>
 <body>
   <header class="topbar">
@@ -98,13 +98,24 @@
         <h2 id="researchHeading"></h2>
         <div class="grid cards" id="researchList"></div>
 
-        <figure class="research-visual" id="researchVisual" hidden></figure>
-        <section class="topology-demo" aria-labelledby="topologyTitle">
+        <div class="visual-lab" aria-labelledby="visualLabTitle">
+          <div class="visual-lab-head">
+            <h3 id="visualLabTitle">研究視覺化</h3>
+            <div class="visual-lab-tabs" role="tablist" aria-label="研究視覺化主題">
+              <button type="button" id="labStringsTab" role="tab" aria-selected="true" aria-controls="labStrings" tabindex="0">宇宙弦</button>
+              <button type="button" id="labTopologyTab" role="tab" aria-selected="false" aria-controls="labTopology" tabindex="-1">宇宙拓樸</button>
+            </div>
+          </div>
+          <div id="labStrings" class="visual-lab-panel" role="tabpanel" aria-labelledby="labStringsTab">
+            <figure class="research-visual" id="researchVisual" hidden></figure>
+          </div>
+          <div id="labTopology" class="visual-lab-panel" role="tabpanel" aria-labelledby="labTopologyTab" hidden>
+            <section class="topology-demo" aria-labelledby="topologyTitle">
   <div class="topology-head"><h3 id="topologyTitle">宇宙拓樸：三維環面 T³</h3><span class="topology-subtitle">最後散射面與匹配圓</span></div>
   <div class="topology-layout">
-    <div class="topology-stage"><canvas id="topologyCanvas" role="img" aria-label="立方基本域及六個相鄰平移像；拖曳或以方向鍵旋轉視角" tabindex="0"></canvas></div>
+    <div class="topology-stage"><canvas id="topologyCanvas" role="img" aria-label="三維環面基本域、最後散射面及匹配圓；拖曳旋轉視角" tabindex="0"></canvas></div>
     <div class="topology-info">
-      <p>在立方三維環面中，觀察者的平移像具有相同半徑的最後散射面。若兩球面相交，同一交圓會在天空中形成一對匹配圓（matched circles）。</p>
+      <p>三維環面的週期溫度場與最後散射面示意。相交的兩球面在觀察者天空中對應一對匹配圓（matched circles）。</p>
       <div class="topology-equation" aria-label="座標按盒長 L 週期識別">(x, y, z) ≡ (x + n₁L, y + n₂L, z + n₃L)</div>
       <div class="topology-options" role="group" aria-label="展示範圍">
         <button type="button" id="topologyCell" aria-pressed="false">基本域</button>
@@ -123,6 +134,8 @@
     </div>
   </div>
 </section>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -179,14 +192,14 @@
   </main>
 
   <footer class="footer">
-    <div class="wrap" id="footer"></div>
+    <div class="wrap footer-inner"><span id="footer"></span><a href="#top">返回頂部 ↑</a></div>
   </footer>
 
   </div>
   <script type="application/json" id="site-data"></script>
-  <script src="/string-network.js?v=20261203-research-visuals"></script>
-  <script src="/main.js?v=20261203-research-visuals"></script>
-  <script src="/sky-view.js?v=20261203-research-visuals"></script>
-  <script src="/topology-view.js?v=20261203-research-visuals"></script>
+  <script src="/string-network.js?v=20261203-editorial-lab"></script>
+  <script src="/main.js?v=20261203-editorial-lab"></script>
+  <script src="/sky-view.js?v=20261203-editorial-lab"></script>
+  <script src="/topology-view.js?v=20261203-editorial-lab"></script>
 </body>
 </html>
