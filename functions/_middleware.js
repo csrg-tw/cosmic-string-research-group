@@ -1,10 +1,25 @@
-import { getSiteData } from "./api/site-data.js";
+const PREVIEW_DATA_ORIGIN = "https://csrg-tw.pages.dev";
+async function getPreviewData() {
+  const response=await fetch(PREVIEW_DATA_ORIGIN+"/api/site-data",{cache:"no-store",signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw Error("Public site data unavailable");
+  const data=await response.json();
+  if(data.source!=="google-sheets")throw Error("Invalid public site data");
+  return data;
+}
 import { sectionForPath, getSearchMetadata, jsonScript } from "./search-metadata.js";
 import { publicMarkup } from "./public-markup.js";
 
 // Deliver crawlable title and introduction, and embed the same data for client rendering.
 export async function onRequest(context) {
   const path=new URL(context.request.url).pathname;
+  if(path==="/api/site-data" && context.request.method==="GET") {
+    try { return Response.json(await getPreviewData(),{headers:{"cache-control":"no-store","x-robots-tag":"noindex"}}); } catch (_) { return Response.json({error:"Public data unavailable"},{status:503}); }
+  }
+  if(path==="/api/note" && ["GET","HEAD"].includes(context.request.method)) {
+    const id=new URL(context.request.url).searchParams.get("id")||"";
+    if(!/^[A-Za-z0-9_-]{1,200}$/.test(id))return new Response(null,{status:404});
+    return Response.redirect(PREVIEW_DATA_ORIGIN+"/api/note?id="+encodeURIComponent(id),302);
+  }
   const section=sectionForPath(path);
   if (path!=="/" && path!=="/index.html" && !section) return context.next();
   if (section) return Response.redirect(new URL("/#"+section,context.request.url),301);
@@ -12,8 +27,9 @@ export async function onRequest(context) {
   if (!original.ok || !original.headers.get("content-type")?.includes("text/html")) return original;
   const headers=new Headers(original.headers);
   headers.set("cache-control","no-store");
+  headers.set("x-robots-tag","noindex, nofollow");
   try {
-    const data=await getSiteData(context.env);
+    const data=await getPreviewData();
     const s=data.settings;
     const seo=getSearchMetadata(data);
     const rewriter=new HTMLRewriter()
