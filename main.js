@@ -40,7 +40,7 @@
       .map((item) => {
         const match = item.match(/^(上學期|下學期|每學期)[：:]\s*(.+)$/);
         return match
-          ? `<div class="meeting-schedule-item"><span class="meeting-semester">${esc(match[1])}</span><span class="meeting-time">${esc(match[2])}</span></div>`
+          ? `<div class="meeting-schedule-item"><span class="meeting-semester">${esc(match[1])}</span><span class="meeting-time">${esc(match[2]).replace(/\d{1,2}:\d{2}/g,t=>'<span class="meeting-clock">'+t+'</span>')}</span></div>`
           : `<div class="meeting-schedule-item"><span class="meeting-time">${esc(item)}</span></div>`;
       })
       .join("");
@@ -89,8 +89,13 @@
   }
   // 最新消息
   function renderNews(news) {
-    $("newsList").innerHTML = news.length
-    ? news.map((n) => `<li><time>${esc(n.date)}</time><span>${esc(n.text)}</span></li>`).join("")
+    const groups = new Map();
+    for (const n of news) {
+      if (!groups.has(n.date)) groups.set(n.date, []);
+      groups.get(n.date).push(n.text);
+    }
+    $("newsList").innerHTML = groups.size
+    ? [...groups].map(([date,entries]) => `<li><time>${esc(date)}</time><div class="news-content">${entries.map(t=>`<p>${esc(t)}</p>`).join("")}</div></li>`).join("")
     : `<li class="empty">尚待更新</li>`;
   }
 
@@ -118,7 +123,7 @@
     }
     if ($("contactList")) $("contactList").innerHTML=[
       s.email?["Email",'<a href="mailto:'+esc(s.email)+'">'+esc(s.email)+'</a>']:null,
-      s.address?["地址",esc(s.address)]:null,
+      s.address?["地址",esc(s.address)+'<br><a class="map-link" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.address)+'" target="_blank" rel="noopener noreferrer">查看地圖 ↗</a>']:null,
       s.phone?["電話",esc(s.phone)]:null,
       s.github?["GitHub",anchor(s.github,s.github)]:null,
     ].filter(Boolean).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join("");
@@ -206,6 +211,27 @@
     $("nav").hidden=false;
     $("menuBtn").hidden=false;
     document.documentElement.dataset.siteData="live";
+    initVisualMotion();
+  }
+  function initVisualMotion() {
+    const links=[...document.querySelectorAll("#nav a[href^='#']")];
+    const sections=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const update=()=>{
+      let current="";
+      for (const section of sections) if (section.getBoundingClientRect().top<=Math.min(innerHeight*.35,180)) current="#"+section.id;
+      for (const a of links) if(a.getAttribute("href")===current) a.setAttribute("aria-current","location"); else a.removeAttribute("aria-current");
+    };
+    let ticking=false;
+    const queue=()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{update();ticking=false;});}};
+    addEventListener("scroll",queue,{passive:true}); addEventListener("resize",queue); update();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const observer=new IntersectionObserver(entries=>{
+        for(const entry of entries) if(entry.isIntersecting){entry.target.classList.add("reveal-in");observer.unobserve(entry.target);}
+      },{threshold:.1});
+      document.querySelectorAll("#research .card, .research-visual, .member, .meeting, .pub-pending li, #news .news li, #join .wrap, #contact .wrap").forEach((el,i)=>{
+        el.style.setProperty("--reveal-delay",(i%4*35)+"ms");observer.observe(el);
+      });
+    }
   }
   async function load() {
     try {

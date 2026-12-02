@@ -29,10 +29,11 @@ test("Former section routes redirect to the same page anchors",async()=>{
  }
  assert.equal(sectionForPath("/notes/CS.pdf"),null);
 });
-test("Sitemap lists the canonical homepage only; HTML is indexable",()=>{
+test("Preview retains canonical sitemap but is not indexable",()=>{
  const sitemap=read("sitemap.xml");
  assert.equal((sitemap.match(/<loc>/g)||[]).length,1);
  assert.ok(sitemap.includes("<loc>"+CANONICAL+"</loc>"));
- assert.ok(read("robots.txt").includes("Sitemap: "+CANONICAL+"sitemap.xml"));
- assert.equal(read("_headers").trim(),"/api/*\n  X-Robots-Tag: noindex");
+ assert.ok(read("robots.txt").includes("Disallow: /"));
+ assert.ok(template.includes('name="robots" content="noindex,nofollow"'));
+ assert.equal(read("_headers").trim(),"/*\n  X-Robots-Tag: noindex, nofollow");
 });
