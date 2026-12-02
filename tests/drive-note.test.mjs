@@ -19,3 +19,13 @@ test("Non-PDF Drive files cannot be exposed",async()=>{
  const deps={getSiteData:async()=>({categories:[{id:"notes"}],notes:[{file:"/api/note?id=abc"}]}),googleToken:async()=>"mock",fetch:async()=>Response.json({mimeType:"text/html"})};
  const res=await serveNote({request:new Request("https://example.com/api/note?id=abc"),env:{}},deps);assert.equal(res.status,404);
 });
+
+test("Retry one transient Drive failure without exposing unlisted notes",async()=>{
+ let calls=0;
+ const deps={getSiteData:async()=>({categories:[{id:"notes"}],notes:[{file:"/api/note?id=abc"}]}),googleToken:async()=>"mock",fetch:async()=>{calls++;if(calls===1)throw new TypeError("Transient failure");return Response.json({name:"note.pdf",mimeType:"application/pdf",size:"4"})}};
+ const ctx={request:new Request("https://example.com/api/note?id=abc",{method:"HEAD"}),env:{}};
+ const result=await serveNote(ctx,deps);
+ assert.equal(result.status,200);assert.equal(calls,2);
+ const bad=await serveNote({...ctx,request:new Request("https://example.com/api/note?id=unlisted",{method:"HEAD"})},deps);
+ assert.equal(bad.status,404);assert.equal(calls,2);
+});

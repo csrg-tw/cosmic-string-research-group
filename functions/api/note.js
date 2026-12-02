@@ -1,6 +1,15 @@
 import { getSiteData, googleToken } from "./site-data.js";
 
-export async function serveNote({request,env}, deps={getSiteData,googleToken,fetch}) {
+export async function serveNote(context, deps={getSiteData,googleToken,fetch:(...args)=>fetch(...args)}) {
+  // Retry once on transient upstream failures. Never retry rejected or unlisted files.
+  let response=await readNote(context,deps);
+  if(response.status===503) {
+    await new Promise(resolve=>setTimeout(resolve,150));
+    response=await readNote(context,deps);
+  }
+  return response;
+}
+async function readNote({request,env}, deps) {
   const id=new URL(request.url).searchParams.get("id") || "";
   const error=status=>new Response(status===404?"找不到筆記":"暫時無法讀取筆記",{status,headers:{"cache-control":"no-store","content-type":"text/plain; charset=utf-8","x-content-type-options":"nosniff"}});
   if (!/^[A-Za-z0-9_-]{1,200}$/.test(id)) return error(404);
