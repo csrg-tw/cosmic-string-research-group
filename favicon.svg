@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="6" fill="#172332" stroke="#b6cfdd" stroke-width="2"/><text x="32" y="41" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="28" letter-spacing="-1.5" fill="#f7f5ef">CS</text><path d="M14 49h36" stroke="#d9b28a" stroke-width="2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CS">
+<rect width="64" height="64" rx="8" fill="#111d2a"/>
+<g fill="#edf2f5" transform="translate(3.5 46) scale(.043 -.043)">
+<path d="M677 685H647C633 663 624 656 609 656C601 656 586 659 571 664C526 678 481 685 440 685C347 685 260 650 191 592C94 510 32 382 32 234C32 83 136 -18 299 -18C370 -18 441 4 498 47C527 69 544 88 576 132L545 154C479 78 428 35 341 35C247 35 186 100 186 209C186 357 244 490 321 577C359 620 413 650 466 650C551 650 597 585 597 492C597 479 596 469 594 456L626 450Z"/>
+</g><g fill="#edf2f5" transform="translate(35.5 46) scale(.043 -.043)">
+<path d="M526 681H496C487 663 473 655 452 655C414 655 394 685 306 685C192 685 102 608 102 494C102 410 151 354 232 296C313 238 347 201 347 142C347 97 333 73 310 50C288 27 259 16 221 16C177 16 142 35 115 66C83 102 75 139 67 205L38 207L2 -18H32C44 11 51 17 70 17C80 17 93 14 116 6C165 -11 198 -18 238 -18C284 -18 325 -9 358 7C427 41 468 107 468 191C468 281 436 331 330 408C259 459 223 485 223 545C223 610 268 650 321 650C373 650 414 630 437 584C450 559 454 525 459 483L486 479Z"/>
+</g></svg>

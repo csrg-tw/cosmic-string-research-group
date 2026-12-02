@@ -1,0 +1,15 @@
+Scientific media used in the design preview
+
+Planck: ESA and the Planck Collaboration, 2013.
+All-sky map (original JPEG): https://www.esa.int/ESA_Multimedia/Images/2013/04/Planck_CMB_black_background
+ESA image-use policy: https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_esa_website
+Equirectangular sky image: https://planck.ipac.caltech.edu/image/planck13-002a
+IPAC image-use policy: https://planck.ipac.caltech.edu/page/image_use_policy
+The rotating canvas is an orthographic viewing-direction projection of the original rendered sky image. It is not a data reconstruction, a simulated CMB, a temperature measurement tool, or a depiction of an object.
+
+Cosmic strings: Chris Ringeval, Cosmic strings evolution during the expansion of the Universe (2018).
+https://commons.wikimedia.org/wiki/File:Cosmic_strings_evolution_during_the_expansion_of_the_Universe.webm
+CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+The local MP4 is a 24-second excerpt (75-99 seconds of the 240p transcode), converted to H.264 without audio. The poster is a frame of that excerpt. Both derived assets are distributed under CC BY-SA 4.0.
+
+The CS lettering uses outlined STIX Bold Italic letterforms.

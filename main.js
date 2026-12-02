@@ -136,7 +136,11 @@
       const credit=[s.imageAuthor?"Image: "+anchor(s.imageAuthorLink,s.imageAuthor):"",
         s.imageSource?"via "+anchor(s.imageSourceLink,s.imageSource):"",
         s.imageLicense?"licensed under "+anchor(s.imageLicenseLink,s.imageLicense):""].filter(Boolean).join(", ");
-      figure.innerHTML=image+'<figcaption><strong>'+esc(s.imageTitle)+'</strong> '+esc(s.imageDescription)+(credit?'<span class="image-credit">'+credit+'.</span>':'')+'</figcaption>';
+      const sourceSimulation = s.imageLink && s.imageLink.includes('Cosmic_strings_evolution_during_the_expansion_of_the_Universe.webm');
+      const visual = sourceSimulation ? '<video id="simulationClip" muted playsinline loop controls preload="none" poster="/science-media/cosmic-strings-poster.jpg"><source src="/science-media/cosmic-strings-excerpt.mp4" type="video/mp4"></video>' : image;
+      const excerpt = sourceSimulation ? '<span class="simulation-excerpt">原影片 01:15–01:39 節錄（循環播放）。 <a href="https://commons.wikimedia.org/wiki/File:Cosmic_strings_evolution_during_the_expansion_of_the_Universe.webm" target="_blank" rel="noopener noreferrer">觀看完整模擬 ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></span>' : '';
+      figure.innerHTML=visual+'<figcaption><strong>'+esc(s.imageTitle)+'</strong> '+esc(s.imageDescription)+excerpt+(credit?'<span class="image-credit">'+credit+'.</span>':'')+'</figcaption>';
+      if (sourceSimulation) initSimulationClip(document.getElementById('simulationClip'));
     } else figure.replaceChildren();
     }
     $("footer").textContent="© "+new Date().getFullYear()+" "+s.groupName+"・"+s.affiliation;
@@ -213,6 +217,16 @@
     document.documentElement.dataset.siteData="live";
     initVisualMotion();
   }
+  function initSimulationClip(video) {
+    if (!video || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    let entered=false, resume=false;
+    const observer=new IntersectionObserver(entries=>{
+      if (entries[0].isIntersecting) {
+        if (!entered || resume) { entered=true; video.play().catch(()=>{}); }
+      } else if (entered) { resume=!video.paused; if(resume)video.pause(); }
+    },{threshold:.25});
+    observer.observe(video);
+  }
   function initVisualMotion() {
     const links=[...document.querySelectorAll("#nav a[href^='#']")];
     const sections=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
@@ -231,7 +245,7 @@
       const observer=new IntersectionObserver(entries=>{
         for(const entry of entries) if(entry.isIntersecting){entry.target.classList.add("reveal-in");observer.unobserve(entry.target);}
       },{threshold:.1});
-      document.querySelectorAll(".hero-copy, .section h2, #research .card, .research-visual, .member, .meeting, .pub-year li, #news .news li, #join .wrap, #contact .wrap").forEach((el,i)=>{
+      document.querySelectorAll(".hero-copy, .sky-showcase, .section h2, #research .card, .research-visual, .member, .meeting, .pub-year li, #news .news li, #join .wrap, #contact .wrap").forEach((el,i)=>{
         el.style.setProperty("--reveal-delay",(i%4*35)+"ms");observer.observe(el);
       });
     }

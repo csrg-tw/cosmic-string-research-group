@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow" />
   <title>研究小組網站</title>
   <meta name="description" content="" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261203-editorial" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261203-science-view" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="" />
   <meta property="og:title" content="" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Regular.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-SemiBold.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Bold.css" />
-  <link rel="stylesheet" href="/style.css?v=20261203-cool-surface" />
+  <link rel="stylesheet" href="/style.css?v=20261203-science-view" />
 </head>
 <body>
   <header class="topbar">
@@ -60,7 +60,28 @@
           <a class="btn" id="joinButton" href="#join"></a>
         </div>
         </div>
-        </div>
+        <figure class="sky-showcase" id="skyShowcase">
+          <div class="sky-heading">
+            <span class="sky-kicker">PLANCK · 2013</span>
+            <span class="sky-heading-title">宇宙微波背景</span>
+          </div>
+          <div class="sky-stage">
+            <img id="skyMap" src="/science-media/planck-all-sky.jpg" width="2160" height="1080" alt="Planck 觀測的 CMB 溫度異向性全天圖">
+            <canvas id="skyCanvas" width="300" height="300" role="img" aria-label="由 Planck 實際全天圖投影的天球視向，左右拖曳或使用方向鍵旋轉" tabindex="0" hidden></canvas>
+          </div>
+          <div class="sky-controls" id="skyControls" hidden>
+            <div class="sky-modes" role="group" aria-label="觀測圖呈現方式">
+              <button type="button" id="skyRotateMode" aria-pressed="true">天球視圖</button>
+              <button type="button" id="skyFlatMode" aria-pressed="false">全天圖</button>
+            </div>
+            <button type="button" id="skyPause" class="sky-pause">暫停旋轉</button>
+          </div>
+          <figcaption>
+            <span id="skyDescription">Planck 觀測的 CMB 溫度異向性全天圖。</span>
+            <span class="sky-credit"><a href="https://planck.ipac.caltech.edu/image/planck13-002a" target="_blank" rel="noopener noreferrer">ESA and the Planck Collaboration</a> · <a href="https://www.esa.int/ESA_Multimedia/Images/2013/04/Planck_CMB_black_background" target="_blank" rel="noopener noreferrer">原始全天圖</a> · <a href="https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_esa_website" target="_blank" rel="noopener noreferrer">影像使用規範</a></span>
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="research" class="section">
@@ -130,6 +151,7 @@
 
   </div>
   <script type="application/json" id="site-data"></script>
-  <script src="/main.js?v=20261203-cool-surface"></script>
+  <script src="/main.js?v=20261203-science-view"></script>
+  <script src="/sky-view.js?v=20261203-science-view"></script>
 </body>
 </html>
