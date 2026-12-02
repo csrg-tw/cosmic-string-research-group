@@ -85,10 +85,10 @@ nav a:hover { color: var(--accent); }
 .member .office { display: block; color: var(--muted); }
 .member a { display: block; margin-top: 2px; font-size: 13px; overflow-wrap: normal; word-break: normal; }
 .member .member-website { width: fit-content; max-width: 100%; margin-top: 6px; font-weight: 500; color: var(--accent); }
-.member .member-motto { position: relative; grid-column: 1 / -1; min-width: 0; margin-top: 0; padding: 15px 0 2px; border-top: 1px solid var(--line); }
-.member .member-motto::before { content: ""; position: absolute; left: -9px; top: 15px; bottom: 2px; width: 2px; border-radius: 2px; background: var(--accent); opacity: .75; }
-.member .motto-mark { display: block; color: var(--accent); font-family: Georgia, serif; font-size: 39px; line-height: .82; height: 22px; }
-.member-motto blockquote { margin: 4px 0 0; font-family: var(--serif); font-size: 15px; line-height: 1.85; letter-spacing: .015em; overflow-wrap: anywhere; }
+.member .member-motto { position: relative; grid-column: 2; min-width: 0; margin-top: 0; padding: 12px 0 2px; border-top: 1px solid var(--line); }
+.member .member-motto::before { content: ""; position: absolute; left: -12px; top: 12px; bottom: 2px; width: 2px; border-radius: 2px; background: var(--accent); opacity: .75; }
+.member .motto-mark { display: block; color: var(--accent); font-family: Georgia, serif; font-size: 36px; line-height: .82; height: 20px; }
+.member-motto blockquote { margin: 3px 0 0; font-family: "LXGW WenKai TC", "Noto Serif TC", serif; font-size: 16px; font-weight: 400; line-height: 1.8; letter-spacing: .01em; overflow-wrap: anywhere; }
 
 /* 例行 Meeting */
 .meetings-block { margin-top: 56px; padding-top: 56px; border-top: 1px solid var(--line); }
@@ -150,27 +150,24 @@ nav a:hover { color: var(--accent); }
 }
 
 /* 學習資源 */
-.notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.note-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; gap: 18px; min-height: 144px; padding: 22px; transition: border-color .18s ease, box-shadow .18s ease; }
-.note-card:hover, .note-card:focus-within { border-color: var(--accent); box-shadow: 0 3px 12px color-mix(in srgb, var(--accent) 9%, transparent); }
+.notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.note-card { position: relative; display: flex; flex-direction: column; min-width: 0; gap: 12px; padding: 20px 22px 18px; border-radius: 10px; transition: border-color .18s ease, background-color .18s ease; }
+.note-card:hover, .note-card:focus-within { border-color: var(--accent); background: color-mix(in srgb, var(--surface) 96%, var(--accent)); }
 .note-card h3 { margin: 0; font-size: 19px; line-height: 1.45; font-weight: 700; overflow-wrap: anywhere; }
-.note-card h3 a { display: flex; align-items: flex-start; gap: 16px; color: var(--text); text-decoration: none; }
-.note-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.note-card h3 a { display: block; color: var(--text); text-decoration: none; }
+.note-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
 .note-card h3 a:focus-visible { outline: none; }
 .note-card h3 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
-.note-title { flex: 1; min-width: 0; }
 .note-card:hover .note-title, .note-card:focus-within .note-title { color: var(--accent); }
-.note-open { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 46px; height: 52px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-family: var(--sans); font-size: 10px; font-weight: 600; line-height: 1.15; letter-spacing: .04em; }
-.note-details { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .note-card .note-category { color: var(--accent); font-size: 12px; font-weight: 500; line-height: 1.6; margin: 0; }
-.note-card .note-meta { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0; }
-.note-category + .note-meta { border-left: 1px solid var(--line); padding-left: 12px; }
+.note-details { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; margin-top: auto; padding-top: 11px; border-top: 1px solid var(--line); }
+.note-card .note-meta { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0; }
+.note-open { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; color: var(--accent); font: 500 12px/1.6 var(--sans); white-space: nowrap; }
+.note-open svg { width: 15px; height: 15px; }
 @media (max-width: 760px) {
-  .notes { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .note-card { min-height: 0; padding: 18px; gap: 14px; }
+  .notes { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .note-card { padding: 18px; gap: 10px; }
   .note-card h3 { font-size: 18px; }
-  .note-card h3 a { gap: 12px; }
-  .note-open { width: 42px; height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) { .note-card { transition: none; } }
 .member .advisor { color: var(--muted); }
@@ -178,8 +175,8 @@ nav a:hover { color: var(--accent); }
 
 
 /* 學習資源分類 */
-.resource-tabs { display: flex; gap: 28px; margin-bottom: 24px; border-bottom: 1px solid var(--line); overflow-x: auto; }
-.resource-tab { flex: none; appearance: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 12px 2px; background: transparent; color: var(--muted); font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap; }
+.resource-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; margin-bottom: 24px; border-bottom: 1px solid var(--line); overflow: visible; }
+.resource-tab { flex: none; appearance: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: 0; padding: 12px 2px; background: transparent; color: var(--muted); font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap; }
 .resource-tab:hover { color: var(--text); }
 .resource-tab[aria-selected="true"] { color: var(--accent); font-weight: 700; border-bottom-color: var(--accent); }
 .resource-panel[hidden], .resource-more[hidden] { display: none; }
@@ -190,7 +187,8 @@ nav a:hover { color: var(--accent); }
 .resource-period { display: block; margin-top: 2px; color: var(--accent); font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; }
 .resource-item:hover .resource-title { color: var(--accent); }
 .resource-more { margin-top: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--accent); padding: 8px 16px; font: inherit; font-size: 14px; cursor: pointer; }
-.resource-tab:focus-visible, .resource-item:focus-visible, .resource-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.resource-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.resource-item:focus-visible, .resource-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 760px) {
   .resource-tabs { flex-wrap: wrap; overflow-x: visible; column-gap: 20px; row-gap: 0; }
   .resource-tab { padding: 9px 2px; }
