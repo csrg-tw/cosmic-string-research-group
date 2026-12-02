@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow" />
   <title>研究小組網站</title>
   <meta name="description" content="" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261203-science-view" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261203-field-study" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="" />
   <meta property="og:title" content="" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Regular.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-SemiBold.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Bold.css" />
-  <link rel="stylesheet" href="/style.css?v=20261203-science-view" />
+  <link rel="stylesheet" href="/style.css?v=20261203-field-study" />
 </head>
 <body>
   <header class="topbar">
@@ -48,6 +48,7 @@
   <div id="siteContent" hidden>
   <main id="top">
     <section class="hero">
+      <div class="cmb-field" aria-hidden="true"></div>
       <div class="wrap">
         <div class="hero-copy">
         <p class="eyebrow" id="affiliation"></p>
@@ -60,7 +61,17 @@
           <a class="btn" id="joinButton" href="#join"></a>
         </div>
         </div>
-        <figure class="sky-showcase" id="skyShowcase">
+
+      </div>
+      <div class="field-caption">
+          <span>Planck · CMB 2013</span>
+          <a href="https://planck.ipac.caltech.edu/image/planck13-002a" target="_blank" rel="noopener noreferrer">ESA / Planck Collaboration</a>
+          <button type="button" id="openSky">探索 CMB 全天圖</button>
+          <button type="button" id="motionToggle" aria-pressed="false">暫停背景動態</button>
+        </div>
+    </section>
+
+    <dialog class="sky-dialog" id="skyDialog" aria-labelledby="skyDialogTitle"><div class="sky-dialog-head"><h2 id="skyDialogTitle">CMB 全天圖</h2><button type="button" class="sky-close" id="closeSky">關閉</button></div><figure class="sky-showcase" id="skyShowcase">
           <div class="sky-heading">
             <span class="sky-kicker">PLANCK · 2013</span>
             <span class="sky-heading-title">宇宙微波背景</span>
@@ -80,9 +91,7 @@
             <span id="skyDescription">Planck 觀測的 CMB 溫度異向性全天圖。</span>
             <span class="sky-credit"><a href="https://planck.ipac.caltech.edu/image/planck13-002a" target="_blank" rel="noopener noreferrer">ESA and the Planck Collaboration</a> · <a href="https://www.esa.int/ESA_Multimedia/Images/2013/04/Planck_CMB_black_background" target="_blank" rel="noopener noreferrer">原始全天圖</a> · <a href="https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_esa_website" target="_blank" rel="noopener noreferrer">影像使用規範</a></span>
           </figcaption>
-        </figure>
-      </div>
-    </section>
+        </figure></dialog>
 
     <section id="research" class="section">
       <div class="wrap">
@@ -151,7 +160,8 @@
 
   </div>
   <script type="application/json" id="site-data"></script>
-  <script src="/main.js?v=20261203-science-view"></script>
-  <script src="/sky-view.js?v=20261203-science-view"></script>
+  <script src="/string-network.js?v=20261203-field-study"></script>
+  <script src="/main.js?v=20261203-field-study"></script>
+  <script src="/sky-view.js?v=20261203-field-study"></script>
 </body>
 </html>

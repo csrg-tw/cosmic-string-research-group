@@ -137,10 +137,8 @@
         s.imageSource?"via "+anchor(s.imageSourceLink,s.imageSource):"",
         s.imageLicense?"licensed under "+anchor(s.imageLicenseLink,s.imageLicense):""].filter(Boolean).join(", ");
       const sourceSimulation = s.imageLink && s.imageLink.includes('Cosmic_strings_evolution_during_the_expansion_of_the_Universe.webm');
-      const visual = sourceSimulation ? '<video id="simulationClip" muted playsinline loop controls preload="none" poster="/science-media/cosmic-strings-poster.jpg"><source src="/science-media/cosmic-strings-excerpt.mp4" type="video/mp4"></video>' : image;
-      const excerpt = sourceSimulation ? '<span class="simulation-excerpt">原影片 01:15–01:39 節錄（循環播放）。 <a href="https://commons.wikimedia.org/wiki/File:Cosmic_strings_evolution_during_the_expansion_of_the_Universe.webm" target="_blank" rel="noopener noreferrer">觀看完整模擬 ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></span>' : '';
-      figure.innerHTML=visual+'<figcaption><strong>'+esc(s.imageTitle)+'</strong> '+esc(s.imageDescription)+excerpt+(credit?'<span class="image-credit">'+credit+'.</span>':'')+'</figcaption>';
-      if (sourceSimulation) initSimulationClip(document.getElementById('simulationClip'));
+      if (sourceSimulation) { figure.innerHTML="<div class=\"network-stage\"><canvas id=\"stringNetwork\" role=\"img\" aria-label=\"程序生成的宇宙弦網路動態示意，含連續長弦與閉合迴圈\"></canvas><div class=\"network-fallback\" id=\"networkFallback\" hidden>瀏覽器不支援動態繪圖。</div></div><div class=\"network-meta\"><strong>宇宙弦網路動態示意</strong><button type=\"button\" id=\"networkToggle\" class=\"network-toggle\" aria-pressed=\"false\">暫停動畫</button></div><figcaption class=\"network-caption\">自製程序化線網：連續長弦與閉合迴圈的幾何運動。這是概念視覺化，並非 Nambu–Goto 方程數值模擬。 <a href=\"https://commons.wikimedia.org/wiki/File:Cosmic_strings_evolution_during_the_expansion_of_the_Universe.webm\" target=\"_blank\" rel=\"noopener noreferrer\">參考原始科學模擬 ↗</a></figcaption>"; if(window.initStringNetwork)window.initStringNetwork(figure); }
+      else figure.innerHTML=image+'<figcaption><strong>'+esc(s.imageTitle)+'</strong> '+esc(s.imageDescription)+(credit?'<span class="image-credit">'+credit+'.</span>':'')+'</figcaption>';
     } else figure.replaceChildren();
     }
     $("footer").textContent="© "+new Date().getFullYear()+" "+s.groupName+"・"+s.affiliation;
@@ -216,16 +214,18 @@
     $("menuBtn").hidden=false;
     document.documentElement.dataset.siteData="live";
     initVisualMotion();
+    initFieldControls();
   }
-  function initSimulationClip(video) {
-    if (!video || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    let entered=false, resume=false;
-    const observer=new IntersectionObserver(entries=>{
-      if (entries[0].isIntersecting) {
-        if (!entered || resume) { entered=true; video.play().catch(()=>{}); }
-      } else if (entered) { resume=!video.paused; if(resume)video.pause(); }
-    },{threshold:.25});
-    observer.observe(video);
+  function initFieldControls() {
+    const hero=document.querySelector(".hero"), dialog=$("skyDialog"), open=$("openSky"), close=$("closeSky"), button=$("motionToggle");
+    if(dialog&&open&&close){open.addEventListener("click",()=>{if(!dialog.open)dialog.showModal();});close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});}
+    const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+    let paused=reduced.matches;
+    const sync=()=>{document.documentElement.dataset.motion=paused||reduced.matches?"paused":"running";if(button){button.setAttribute("aria-pressed",String(paused||reduced.matches));button.textContent=paused||reduced.matches?"播放背景動態":"暫停背景動態";button.disabled=reduced.matches;}document.dispatchEvent(new Event("csrg-motion"));};
+    if(button)button.addEventListener("click",()=>{paused=!paused;sync();});
+    reduced.addEventListener("change",()=>{paused=reduced.matches;sync();});
+    if(hero&&"ResizeObserver" in window)new ResizeObserver(()=>{const factor=innerWidth<=760?1.08:1.45;hero.style.setProperty("--cmb-period",String(hero.clientHeight*factor*2)+"px");}).observe(hero);
+    sync();
   }
   function initVisualMotion() {
     const links=[...document.querySelectorAll("#nav a[href^='#']")];
@@ -245,7 +245,7 @@
       const observer=new IntersectionObserver(entries=>{
         for(const entry of entries) if(entry.isIntersecting){entry.target.classList.add("reveal-in");observer.unobserve(entry.target);}
       },{threshold:.1});
-      document.querySelectorAll(".hero-copy, .sky-showcase, .section h2, #research .card, .research-visual, .member, .meeting, .pub-year li, #news .news li, #join .wrap, #contact .wrap").forEach((el,i)=>{
+      document.querySelectorAll(".hero-copy, .section h2, #research .card, .research-visual, .member, .meeting, .pub-year li, #news .news li, #join .wrap, #contact .wrap").forEach((el,i)=>{
         el.style.setProperty("--reveal-delay",(i%4*35)+"ms");observer.observe(el);
       });
     }

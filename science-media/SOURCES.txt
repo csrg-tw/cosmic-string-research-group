@@ -13,3 +13,5 @@ CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
 The local MP4 is a 24-second excerpt (75-99 seconds of the 240p transcode), converted to H.264 without audio. The poster is a frame of that excerpt. Both derived assets are distributed under CC BY-SA 4.0.
 
 The CS lettering uses outlined STIX Bold Italic letterforms.
+
+Field study update: the Planck equirectangular image is also used as a tinted decorative background, with horizontal panning. The interactive hemisphere remains accessible in a dialog. The cosmic-string graphic is now original procedural geometry, not a Nambu-Goto numerical simulation. The external video excerpt is no longer published or embedded. CSRG wordmark: outlined Inter Display SemiBold Italic glyphs.
