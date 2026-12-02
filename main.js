@@ -147,7 +147,7 @@
       try { const response=await fetch(note.file,{method:"HEAD"}); return response.ok?note:null; }
       catch (_) { return null; }
     }));
-    list.innerHTML=available.filter(Boolean).map(n=>'<article class="card note-card"><h3><a href="'+esc(n.file)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(n.title)+'（開啟 PDF）"><span class="note-title">'+esc(n.title)+'</span></a></h3>'+((n.category||n.credit)?'<p class="note-meta">'+[n.category,n.credit].filter(Boolean).map(esc).join(" ? ")+'</p>':"")+'</article>').join("")||empty;
+    list.innerHTML=available.filter(Boolean).map(n=>'<article class="card note-card"><h3><a href="'+esc(n.file)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(n.title)+'（開啟 PDF）"><span class="note-title">'+esc(n.title)+'</span></a></h3>'+((n.category||n.credit)?'<div class="note-meta">'+(n.category?'<span class="note-topic">'+esc(n.category)+'</span>':"")+(n.credit?'<span class="note-credit">'+esc(n.credit)+'</span>':"")+'</div>':"")+'</article>').join("")||empty;
   }
   function renderResources(categories,notes) {
     const tabs=$("resourceTabs"), panels=$("resourcePanels");
