@@ -5,6 +5,8 @@
   "use strict";
   function randomGenerator(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
   const tau=2*Math.PI;
+  const LENGTH_STOPS=[0,.48,.76,1],LENGTH_COLORS=[[112,182,229],[195,223,233],[237,193,141],[217,133,98]];
+  function lengthColor(length,alpha){const f=Math.max(0,Math.min(1,Math.log(length/.15)/Math.log(8/.15)));let i=0;while(i<2&&f>LENGTH_STOPS[i+1])i++;const t=(f-LENGTH_STOPS[i])/(LENGTH_STOPS[i+1]-LENGTH_STOPS[i]);const rgb=LENGTH_COLORS[i].map((v,k)=>Math.round(v+(LENGTH_COLORS[i+1][k]-v)*t));return "rgba("+rgb.join(",")+","+alpha+")";}
   function createGeometry(){
     const rnd=randomGenerator(34907021), rand=(a,b)=>a+(b-a)*rnd();
     const curves=[];
@@ -48,7 +50,7 @@
         return [c.x+.065*Math.sin(p*.62)+x*Math.cos(rot)-y*Math.sin(rot),
                 c.y+.047*Math.cos(p*.73)+x*Math.sin(rot)+y*Math.cos(rot)];
       }
-      const s=(u-.5)*3.95,p=c.phase+t*c.speed;
+      const s=(u-.5)*(3.55+1.35*c.hue),p=c.phase+t*c.speed;
       const d=c.offset+c.amp*Math.sin(tau*c.freq*u+p)+c.fine*Math.sin(tau*5*u-p*.75)+.019*Math.sin(tau*11*u+p*.52)+.008*Math.sin(tau*22*u-p*.26)+c.bend*(Math.cos(Math.PI*u)-.25);
       const a=c.angle+.065*Math.sin(p*.31),dx=Math.cos(a),dy=Math.sin(a);
       return [dx*s-dy*d,dy*s+dx*d];
@@ -63,17 +65,21 @@
         const depth=(c.depth+1)/2, count=c.loop?100:190;
         const perspective=.82+.28*depth;
         ctx.beginPath();
+        let length=0,previous=null;
         for(let i=0;i<=count;i++){
           const p=point(c,i/count,t),x=w*.5+p[0]*scale*perspective,y=h*.5+p[1]*scale*perspective;
+          if(previous)length+=Math.hypot(p[0]-previous[0],p[1]-previous[1]);
+          previous=p;
           if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
         }
         if(c.loop)ctx.closePath();
         const alpha=.19+.46*depth;
         ctx.lineWidth=.34+.72*depth;
-        ctx.strokeStyle=c.hue>.85?"rgba(223,171,136,"+alpha*.87+")":c.hue<.30?"rgba(150,193,222,"+alpha+")":"rgba(221,231,239,"+alpha+")";
+        ctx.strokeStyle=lengthColor(length,alpha);
         ctx.stroke();
       }
       canvas.dataset.frame=String(Math.round(elapsed*1000));
+      canvas.dataset.colorMode="arc-length";
     }
     function active(){return visible&&!document.hidden&&!isPaused();}
     function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;}

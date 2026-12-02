@@ -59,7 +59,7 @@
         mode=next;canvas.hidden=next!=="rotate";map.hidden=next!=="flat";
         rotate.setAttribute("aria-pressed",String(next==="rotate"));
         flat.setAttribute("aria-pressed",String(next==="flat"));pause.hidden=next==="flat";
-        caption.textContent=next==="rotate"?"由 Planck 實際 CMB 圖像投影的天球視向；旋轉的是觀察方向，而非宇宙本身。":"Planck 觀測的 CMB 溫度異向性全天圖。";
+        caption.textContent=next==="rotate"?"Planck CMB 天球投影":"Planck CMB 全天圖";
         if(next==="rotate"){draw();schedule();}else stop();
       };
       rotate.addEventListener("click",()=>setMode("rotate"));

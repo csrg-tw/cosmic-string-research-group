@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow" />
   <title>研究小組網站</title>
   <meta name="description" content="" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261203-field-study" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261203-topology-view" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="" />
   <meta property="og:title" content="" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Regular.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-SemiBold.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Bold.css" />
-  <link rel="stylesheet" href="/style.css?v=20261203-field-study" />
+  <link rel="stylesheet" href="/style.css?v=20261203-topology-view" />
 </head>
 <body>
   <header class="topbar">
@@ -66,8 +66,8 @@
       <div class="field-caption">
           <span>Planck · CMB 2013</span>
           <a href="https://planck.ipac.caltech.edu/image/planck13-002a" target="_blank" rel="noopener noreferrer">ESA / Planck Collaboration</a>
-          <button type="button" id="openSky">探索 CMB 全天圖</button>
-          <button type="button" id="motionToggle" aria-pressed="false">暫停背景動態</button>
+          <button type="button" id="openSky">CMB 全天圖</button>
+          <button type="button" id="motionToggle" aria-pressed="false">暫停動態</button>
         </div>
     </section>
 
@@ -88,7 +88,7 @@
             <button type="button" id="skyPause" class="sky-pause">暫停旋轉</button>
           </div>
           <figcaption>
-            <span id="skyDescription">Planck 觀測的 CMB 溫度異向性全天圖。</span>
+            <span id="skyDescription">Planck CMB 全天圖</span>
             <span class="sky-credit"><a href="https://planck.ipac.caltech.edu/image/planck13-002a" target="_blank" rel="noopener noreferrer">ESA and the Planck Collaboration</a> · <a href="https://www.esa.int/ESA_Multimedia/Images/2013/04/Planck_CMB_black_background" target="_blank" rel="noopener noreferrer">原始全天圖</a> · <a href="https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_esa_website" target="_blank" rel="noopener noreferrer">影像使用規範</a></span>
           </figcaption>
         </figure></dialog>
@@ -99,6 +99,29 @@
         <div class="grid cards" id="researchList"></div>
 
         <figure class="research-visual" id="researchVisual" hidden></figure>
+        <section class="topology-demo" aria-labelledby="topologyTitle">
+  <div class="topology-head"><h3 id="topologyTitle">宇宙拓樸：三維環面 T³</h3><span class="topology-subtitle">基本域與週期性空間</span></div>
+  <div class="topology-layout">
+    <div class="topology-stage"><canvas id="topologyCanvas" role="img" aria-label="立方基本域及六個相鄰平移像；拖曳或以方向鍵旋轉視角" tabindex="0"></canvas></div>
+    <div class="topology-info">
+      <p>立方基本域的三組對向面分別作平移識別。相鄰盒子是同一基本域在覆蓋空間中的平移像。</p>
+      <div class="topology-equation" aria-label="座標按盒長 L 週期識別">(x, y, z) ≡ (x + n₁L, y + n₂L, z + n₃L)</div>
+      <div class="topology-options" role="group" aria-label="展示範圍">
+        <button type="button" id="topologyCell" aria-pressed="false">基本域</button>
+        <button type="button" id="topologyCopies" aria-pressed="true">相鄰平移像</button>
+      </div>
+      <div class="topology-options" role="group" aria-label="對向面的識別">
+        <span class="topology-label">對向面</span>
+        <button type="button" data-axis="0" aria-pressed="true">x</button>
+        <button type="button" data-axis="1" aria-pressed="false">y</button>
+        <button type="button" data-axis="2" aria-pressed="false">z</button>
+        <button type="button" id="topologyPause" aria-pressed="false">暫停旋轉</button>
+      </div>
+      <div class="topology-key"><span><i class="key-domain"></i>基本域</span><span><i class="key-copy"></i>平移像</span><span><i class="key-point"></i>同一觀察者的像</span></div>
+      <a class="topology-reference" href="https://arxiv.org/abs/2606.24886" target="_blank" rel="noopener noreferrer">The Topology of the Universe ↗</a>
+    </div>
+  </div>
+</section>
       </div>
     </section>
 
@@ -160,8 +183,9 @@
 
   </div>
   <script type="application/json" id="site-data"></script>
-  <script src="/string-network.js?v=20261203-field-study"></script>
-  <script src="/main.js?v=20261203-field-study"></script>
-  <script src="/sky-view.js?v=20261203-field-study"></script>
+  <script src="/string-network.js?v=20261203-topology-view"></script>
+  <script src="/main.js?v=20261203-topology-view"></script>
+  <script src="/sky-view.js?v=20261203-topology-view"></script>
+  <script src="/topology-view.js?v=20261203-topology-view"></script>
 </body>
 </html>

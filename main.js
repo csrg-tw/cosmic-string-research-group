@@ -137,7 +137,7 @@
         s.imageSource?"via "+anchor(s.imageSourceLink,s.imageSource):"",
         s.imageLicense?"licensed under "+anchor(s.imageLicenseLink,s.imageLicense):""].filter(Boolean).join(", ");
       const sourceSimulation = s.imageLink && s.imageLink.includes('Cosmic_strings_evolution_during_the_expansion_of_the_Universe.webm');
-      if (sourceSimulation) { figure.innerHTML="<div class=\"network-stage\"><canvas id=\"stringNetwork\" role=\"img\" aria-label=\"程序生成的宇宙弦網路動態示意，含連續長弦與閉合迴圈\"></canvas><div class=\"network-fallback\" id=\"networkFallback\" hidden>瀏覽器不支援動態繪圖。</div></div><div class=\"network-meta\"><strong>宇宙弦網路動態示意</strong><button type=\"button\" id=\"networkToggle\" class=\"network-toggle\" aria-pressed=\"false\">暫停動畫</button></div><figcaption class=\"network-caption\">自製程序化線網：連續長弦與閉合迴圈的幾何運動。這是概念視覺化，並非 Nambu–Goto 方程數值模擬。 <a href=\"https://commons.wikimedia.org/wiki/File:Cosmic_strings_evolution_during_the_expansion_of_the_Universe.webm\" target=\"_blank\" rel=\"noopener noreferrer\">參考原始科學模擬 ↗</a></figcaption>"; if(window.initStringNetwork)window.initStringNetwork(figure); }
+      if (sourceSimulation) { figure.innerHTML="<div class=\"network-stage\"><canvas id=\"stringNetwork\" role=\"img\" aria-label=\"程序生成的宇宙弦網路動態示意，含連續長弦與閉合迴圈\"></canvas><div class=\"network-fallback\" id=\"networkFallback\" hidden>瀏覽器不支援動態繪圖。</div></div><div class=\"network-meta\"><strong>宇宙弦網路動態示意</strong><button type=\"button\" id=\"networkToggle\" class=\"network-toggle\" aria-pressed=\"false\">暫停動畫</button></div><div class=\"network-legend\"><span class=\"network-legend-label\">幾何弧長（無因次）</span><div class=\"network-legend-scale\"><div class=\"network-legend-bar\" aria-hidden=\"true\"></div><div class=\"network-legend-ticks\"><span>0.15</span><span>1.10</span><span>8</span></div></div></div><figcaption class=\"network-caption\">連續長弦與閉合迴圈的幾何示意。</figcaption>"; if(window.initStringNetwork)window.initStringNetwork(figure); }
       else figure.innerHTML=image+'<figcaption><strong>'+esc(s.imageTitle)+'</strong> '+esc(s.imageDescription)+(credit?'<span class="image-credit">'+credit+'.</span>':'')+'</figcaption>';
     } else figure.replaceChildren();
     }
@@ -221,7 +221,7 @@
     if(dialog&&open&&close){open.addEventListener("click",()=>{if(!dialog.open)dialog.showModal();});close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});}
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
     let paused=reduced.matches;
-    const sync=()=>{document.documentElement.dataset.motion=paused||reduced.matches?"paused":"running";if(button){button.setAttribute("aria-pressed",String(paused||reduced.matches));button.textContent=paused||reduced.matches?"播放背景動態":"暫停背景動態";button.disabled=reduced.matches;}document.dispatchEvent(new Event("csrg-motion"));};
+    const sync=()=>{document.documentElement.dataset.motion=paused||reduced.matches?"paused":"running";if(button){button.setAttribute("aria-pressed",String(paused||reduced.matches));button.textContent=paused||reduced.matches?"播放動態":"暫停動態";button.disabled=reduced.matches;}document.dispatchEvent(new Event("csrg-motion"));};
     if(button)button.addEventListener("click",()=>{paused=!paused;sync();});
     reduced.addEventListener("change",()=>{paused=reduced.matches;sync();});
     if(hero&&"ResizeObserver" in window)new ResizeObserver(()=>{const factor=innerWidth<=760?1.08:1.45;hero.style.setProperty("--cmb-period",String(hero.clientHeight*factor*2)+"px");}).observe(hero);
@@ -245,7 +245,7 @@
       const observer=new IntersectionObserver(entries=>{
         for(const entry of entries) if(entry.isIntersecting){entry.target.classList.add("reveal-in");observer.unobserve(entry.target);}
       },{threshold:.1});
-      document.querySelectorAll(".hero-copy, .section h2, #research .card, .research-visual, .member, .meeting, .pub-year li, #news .news li, #join .wrap, #contact .wrap").forEach((el,i)=>{
+      document.querySelectorAll(".hero-copy, .section h2, .topology-demo, #research .card, .research-visual, .member, .meeting, .pub-year li, #news .news li, #join .wrap, #contact .wrap").forEach((el,i)=>{
         el.style.setProperty("--reveal-delay",(i%4*35)+"ms");observer.observe(el);
       });
     }
