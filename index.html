@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow" />
   <title>研究小組網站</title>
   <meta name="description" content="" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261203-editorial" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="" />
   <meta property="og:title" content="" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Regular.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-SemiBold.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Bold.css" />
-  <link rel="stylesheet" href="/style.css?v=20261203-cmb-preview" />
+  <link rel="stylesheet" href="/style.css?v=20261203-editorial-preview" />
 </head>
 <body>
   <header class="topbar">
@@ -41,6 +41,7 @@
         <a href="#contact"></a>
       </nav>
     </div>
+    <div class="reading-progress" aria-hidden="true"></div>
   </header>
 
   <div class="wrap section" id="siteStatus" role="status">正在載入網站資料…</div>
@@ -53,50 +54,15 @@
         <h1 id="groupName"></h1>
         <p class="en" id="groupNameEn"></p>
         <p class="tagline" id="tagline"></p>
+        </div>
+        <div class="hero-aside">
         <p class="intro" id="intro"></p>
         <div class="hero-actions">
           <a class="btn primary" id="researchButton" href="#research"></a>
           <a class="btn" id="joinButton" href="#join"></a>
         </div>
         </div>
-        <figure class="hero-visual" aria-hidden="true">
-<svg viewBox="0 0 480 450" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="field-blue"><stop offset="0" stop-color="#83c2eb" stop-opacity=".63"/><stop offset=".42" stop-color="#397ba9" stop-opacity=".42"/><stop offset="1" stop-color="#234966" stop-opacity="0"/></radialGradient>
-    <radialGradient id="field-gold"><stop offset="0" stop-color="#e8a16b" stop-opacity=".63"/><stop offset=".45" stop-color="#b87557" stop-opacity=".35"/><stop offset="1" stop-color="#95563e" stop-opacity="0"/></radialGradient>
-    <linearGradient id="string-gradient" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#b9e4fa"/><stop offset=".52" stop-color="#e6f0ed"/><stop offset="1" stop-color="#f2bf8e"/></linearGradient>
-    <clipPath id="field-disk"><circle cx="240" cy="225" r="179"/></clipPath>
-  </defs>
-  <circle cx="240" cy="225" r="207" fill="none" stroke="#7697b4" stroke-opacity=".22" stroke-width=".8"/>
-  <circle cx="240" cy="225" r="179" fill="#14253b" stroke="#9ab6c9" stroke-opacity=".44" stroke-width="1"/>
-  <g clip-path="url(#field-disk)">
-    <g class="field-cool"><ellipse cx="163" cy="148" rx="151" ry="123" fill="url(#field-blue)"/><ellipse cx="316" cy="103" rx="91" ry="75" fill="url(#field-blue)" opacity=".56"/></g>
-    <g class="field-warm"><ellipse cx="314" cy="322" rx="147" ry="128" fill="url(#field-gold)"/><ellipse cx="98" cy="307" rx="93" ry="80" fill="url(#field-gold)" opacity=".48"/></g>
-    <g stroke="#b0d0e4" stroke-width=".8" fill="none" opacity=".22" class="orbit">
-      <ellipse cx="240" cy="225" rx="177" ry="52" transform="rotate(-32 240 225)"/>
-      <ellipse cx="240" cy="225" rx="177" ry="92" transform="rotate(-32 240 225)"/>
-      <ellipse cx="240" cy="225" rx="177" ry="132" transform="rotate(-32 240 225)"/>
-      <ellipse cx="240" cy="225" rx="55" ry="179" transform="rotate(-32 240 225)"/>
-      <ellipse cx="240" cy="225" rx="115" ry="179" transform="rotate(-32 240 225)"/>
-    </g>
-    <g class="orbit-secondary" fill="none" stroke-width="1" opacity=".5">
-      <path stroke="#84bedf" d="M60 145C107 83 191 94 214 138S217 217 159 233S63 199 60 145Z"/>
-      <path stroke="#84bedf" d="M86 146C115 109 174 110 193 144S182 204 146 211S87 184 86 146Z"/>
-      <path stroke="#e1a57e" d="M247 321C245 274 291 246 335 260S401 323 375 363S270 381 247 321Z"/>
-      <path stroke="#e1a57e" d="M276 320C275 291 304 278 334 287S370 323 351 348S288 350 276 320Z"/>
-      <path stroke="#7ca8c7" d="M104 388Q174 327 224 351T398 270"/>
-      <path stroke="#ce9a7f" d="M57 270Q157 307 212 250T422 193"/>
-    </g>
-    <path d="M43 306C94 300 109 197 165 198S218 281 260 250S287 115 336 125S391 202 446 155" fill="none" stroke="#101b2b" stroke-width="9" stroke-opacity=".55" stroke-linecap="round"/>
-    <path d="M43 306C94 300 109 197 165 198S218 281 260 250S287 115 336 125S391 202 446 155" fill="none" stroke="url(#string-gradient)" stroke-width="3" stroke-linecap="round"/>
-    <path class="string-core" d="M43 306C94 300 109 197 165 198S218 281 260 250S287 115 336 125S391 202 446 155" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity=".85" stroke-linecap="round"/>
-    <path d="M77 96C126 165 192 152 231 199S247 308 298 348S379 351 418 375" fill="none" stroke="#a6c2d5" stroke-width="1.3" stroke-opacity=".73"/>
-  </g>
-  <path d="M240 6v19m0 400v19M21 225h19m400 0h19" stroke="#9bb7cd" stroke-opacity=".65"/>
-  <g fill="#acbdcd" font-family="monospace" font-size="9" letter-spacing="1.2"><text x="54" y="41">COLD</text><text x="388" y="414">HOT</text></g>
-  <path d="M52 47h29" stroke="#8ac3e7" stroke-width="2"/><path d="M389 420h32" stroke="#e8ad7e" stroke-width="2"/>
-</svg><figcaption>Conceptual illustration · cosmic strings / CMB</figcaption></figure>
-      </div>
+        </div>
     </section>
 
     <section id="research" class="section">
@@ -166,6 +132,6 @@
 
   </div>
   <script type="application/json" id="site-data"></script>
-  <script src="/main.js?v=20261203-cmb-preview"></script>
+  <script src="/main.js?v=20261203-editorial-preview"></script>
 </body>
 </html>

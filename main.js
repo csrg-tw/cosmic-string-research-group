@@ -219,6 +219,9 @@
     const update=()=>{
       let current="";
       for (const section of sections) if (section.getBoundingClientRect().top<=Math.min(innerHeight*.35,180)) current="#"+section.id;
+      const maxScroll=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+      if(maxScroll>0 && scrollY>=maxScroll-4 && sections.length) current="#"+sections[sections.length-1].id;
+      document.documentElement.style.setProperty("--reading-progress",String(maxScroll?Math.max(0,Math.min(1,scrollY/maxScroll)):0));
       for (const a of links) if(a.getAttribute("href")===current) a.setAttribute("aria-current","location"); else a.removeAttribute("aria-current");
     };
     let ticking=false;
@@ -228,7 +231,7 @@
       const observer=new IntersectionObserver(entries=>{
         for(const entry of entries) if(entry.isIntersecting){entry.target.classList.add("reveal-in");observer.unobserve(entry.target);}
       },{threshold:.1});
-      document.querySelectorAll("#research .card, .research-visual, .member, .meeting, .pub-pending li, #news .news li, #join .wrap, #contact .wrap").forEach((el,i)=>{
+      document.querySelectorAll(".hero-copy, .hero-aside, .section h2, #research .card, .research-visual, .member, .meeting, .pub-year li, #news .news li, #join .wrap, #contact .wrap").forEach((el,i)=>{
         el.style.setProperty("--reveal-delay",(i%4*35)+"ms");observer.observe(el);
       });
     }
