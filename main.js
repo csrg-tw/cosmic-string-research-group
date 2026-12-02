@@ -147,7 +147,7 @@
       try { const response=await fetch(note.file,{method:"HEAD"}); return response.ok?note:null; }
       catch (_) { return null; }
     }));
-    list.innerHTML=available.filter(Boolean).map(n=>'<article class="card note-card"><h3><a href="'+esc(n.file)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(n.title)+'（開啟 PDF）">'+esc(n.title)+' <span class="note-open" aria-hidden="true">↗</span></a></h3>'+(n.category?'<p class="note-category">'+esc(n.category)+'</p>':"")+(n.credit?'<p class="note-meta">'+esc(n.credit)+'</p>':"")+'</article>').join("")||empty;
+    list.innerHTML=available.filter(Boolean).map(n=>'<article class="card note-card"><h3><a href="'+esc(n.file)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(n.title)+'（開啟 PDF）"><span class="note-title">'+esc(n.title)+'</span><span class="note-open" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8z"/><path d="M13 3v8h7M8 14h8M8 17h6"/></svg><span>PDF</span></span></a></h3>'+((n.category||n.credit)?'<div class="note-details">'+(n.category?'<p class="note-category">'+esc(n.category)+'</p>':"")+(n.credit?'<p class="note-meta">'+esc(n.credit)+'</p>':"")+'</div>':"")+'</article>').join("")||empty;
   }
   function renderResources(categories,notes) {
     const tabs=$("resourceTabs"), panels=$("resourcePanels");

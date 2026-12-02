@@ -85,9 +85,10 @@ nav a:hover { color: var(--accent); }
 .member .office { display: block; color: var(--muted); }
 .member a { display: block; margin-top: 2px; font-size: 13px; overflow-wrap: normal; word-break: normal; }
 .member .member-website { width: fit-content; max-width: 100%; margin-top: 6px; font-weight: 500; color: var(--accent); }
-.member .member-motto { grid-column: 1 / -1; margin-top: 0; padding: 12px 0 0; border-top: 1px solid var(--line); }
-.member .motto-mark { display: block; color: var(--accent); font-family: Georgia, serif; font-size: 32px; line-height: .75; height: 17px; }
-.member-motto blockquote { margin: 4px 0 0; font-family: var(--serif); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+.member .member-motto { position: relative; grid-column: 1 / -1; min-width: 0; margin-top: 0; padding: 15px 0 2px; border-top: 1px solid var(--line); }
+.member .member-motto::before { content: ""; position: absolute; left: -9px; top: 15px; bottom: 2px; width: 2px; border-radius: 2px; background: var(--accent); opacity: .75; }
+.member .motto-mark { display: block; color: var(--accent); font-family: Georgia, serif; font-size: 39px; line-height: .82; height: 22px; }
+.member-motto blockquote { margin: 4px 0 0; font-family: var(--serif); font-size: 15px; line-height: 1.85; letter-spacing: .015em; overflow-wrap: anywhere; }
 
 /* 例行 Meeting */
 .meetings-block { margin-top: 56px; padding-top: 56px; border-top: 1px solid var(--line); }
@@ -149,13 +150,29 @@ nav a:hover { color: var(--accent); }
 }
 
 /* 學習資源 */
-.notes { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-.note-card h3 { margin: 0 0 10px; font-size: 18px; line-height: 1.5; font-weight: 700; overflow-wrap: anywhere; }
-.note-card h3 a { color: var(--text); text-decoration: none; }
-.note-card h3 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-.note-open { color: var(--accent); font-size: 12px; font-weight: 400; white-space: nowrap; }
-.note-card .note-category { color: var(--muted); font-size: 12px; font-weight: 400; margin: 0 0 4px; }
-.note-card .note-meta { color: var(--muted); font-size: 12px; margin: 0; }
+.notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.note-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; gap: 18px; min-height: 144px; padding: 22px; transition: border-color .18s ease, box-shadow .18s ease; }
+.note-card:hover, .note-card:focus-within { border-color: var(--accent); box-shadow: 0 3px 12px color-mix(in srgb, var(--accent) 9%, transparent); }
+.note-card h3 { margin: 0; font-size: 19px; line-height: 1.45; font-weight: 700; overflow-wrap: anywhere; }
+.note-card h3 a { display: flex; align-items: flex-start; gap: 16px; color: var(--text); text-decoration: none; }
+.note-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.note-card h3 a:focus-visible { outline: none; }
+.note-card h3 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
+.note-title { flex: 1; min-width: 0; }
+.note-card:hover .note-title, .note-card:focus-within .note-title { color: var(--accent); }
+.note-open { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 46px; height: 52px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-family: var(--sans); font-size: 10px; font-weight: 600; line-height: 1.15; letter-spacing: .04em; }
+.note-details { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.note-card .note-category { color: var(--accent); font-size: 12px; font-weight: 500; line-height: 1.6; margin: 0; }
+.note-card .note-meta { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0; }
+.note-category + .note-meta { border-left: 1px solid var(--line); padding-left: 12px; }
+@media (max-width: 760px) {
+  .notes { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .note-card { min-height: 0; padding: 18px; gap: 14px; }
+  .note-card h3 { font-size: 18px; }
+  .note-card h3 a { gap: 12px; }
+  .note-open { width: 42px; height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .note-card { transition: none; } }
 .member .advisor { color: var(--muted); }
 .member .research-topic-title { font-style: italic; }
 
