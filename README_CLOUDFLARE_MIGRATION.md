@@ -46,3 +46,7 @@ Framework preset: None。Build command: node scripts/build.mjs。Build output di
 ## Single-page navigation restoration
 
 The original single-page layout and hash navigation are restored. The homepage still renders the complete public Sheets content on the server, with canonical and structured metadata. Former section URLs redirect to their corresponding homepage anchors; the sitemap lists the homepage only. The temporary noindex remains until the old-site cutover is prepared.
+
+## Search cutover
+
+The canonical single-page site is now indexable; the former GitHub Pages home redirects to it and preserves the original PDF URLs. The original repository and complete commit history are in csrg-tw/cosmic-string-research-group, main. The legacy repository serves only URL continuity. Search Console sitemap submission and actual indexing still need verification.

@@ -39,7 +39,7 @@ export async function onRequest(context) {
     rewriter.on("#siteContent",{element(el){el.removeAttribute("hidden");}});
     rewriter.on("#siteStatus",{element(el){el.setAttribute("hidden","");}});
     rewriter.on("#nav",{element(el){el.removeAttribute("hidden");}});
-    // Keep noindex during the migration verification; remove it only after a successful live cutover.
+    // Canonical homepage is indexable after the verified legacy URL cutover.
     return rewriter.transform(new Response(original.body,{status:original.status,headers}));
   } catch (_) {
     headers.set("retry-after","60");
