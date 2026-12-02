@@ -162,7 +162,7 @@ export function drivePdfLink(value) {
   } catch (_) { return ""; }
 }
 function fileLink(value) {
-  if (/^notes\/[A-Za-z0-9_.-]+\.pdf$/i.test(value) && !value.includes("..")) return value;
+  if (/^notes\/[A-Za-z0-9_.-]+\.pdf$/i.test(value) && !value.includes("..")) return "/"+value;
   return drivePdfLink(value) || webLink(value);
 }
 function newsDate(value) {

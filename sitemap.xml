@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://csrg-tw.pages.dev/</loc></url>
+  <url><loc>https://csrg-tw.pages.dev/research/</loc></url>
+  <url><loc>https://csrg-tw.pages.dev/members/</loc></url>
+  <url><loc>https://csrg-tw.pages.dev/meetings/</loc></url>
+  <url><loc>https://csrg-tw.pages.dev/publications/</loc></url>
+  <url><loc>https://csrg-tw.pages.dev/notes/</loc></url>
+  <url><loc>https://csrg-tw.pages.dev/news/</loc></url>
+  <url><loc>https://csrg-tw.pages.dev/join/</loc></url>
+  <url><loc>https://csrg-tw.pages.dev/contact/</loc></url>
 </urlset>

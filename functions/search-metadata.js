@@ -1,7 +1,27 @@
 // Derive search and share metadata from the same public Sheets content.
 export const CANONICAL = "https://csrg-tw.pages.dev/";
 export const jsonScript = value => JSON.stringify(value).replace(/[<>&\u2028\u2029]/g,char=>"\\u"+char.charCodeAt(0).toString(16).padStart(4,"0"));
-export function getSearchMetadata(data) {
+export const SECTIONS = Object.freeze(["research","members","meetings","publications","notes","news","join","contact"]);
+export function sectionForPath(path) {
+  const match=path.match(/^\/([^/]+)(?:\/index\.html|\/)?$/);
+  return match && SECTIONS.includes(match[1]) ? match[1] : null;
+}
+const brief=items=>items.filter(Boolean).join("、").replace(/\s+/g," ").trim();
+function sectionSummary(data,section) {
+  const s=data.settings;
+  switch(section) {
+    case "research": return brief(data.research.map(r=>r.title));
+    case "members": return brief(data.members.map(g=>g.group+"："+brief(g.people.map(p=>p.name))));
+    case "meetings": return brief(data.meetings.map(m=>[m.title,m.schedule].filter(Boolean).join(" ")));
+    case "publications": return brief(data.publications.map(p=>p.title));
+    case "notes": return brief(data.categories.map(c=>c.label).concat(data.notes.map(n=>n.title)));
+    case "news": return brief(data.news.map(n=>n.text));
+    case "join": return s.join;
+    case "contact": return brief([s.affiliation,s.address]);
+    default: return "";
+  }
+}
+export function getSearchMetadata(data,section=null) {
   const s=data.settings;
   const title=s.searchTitle || s.groupName+"｜"+s.affiliation;
   const name=s.searchName || s.groupName;
@@ -18,5 +38,14 @@ export function getSearchMetadata(data) {
       ...(data.members?.length?{member:data.members.flatMap(g=>g.people.map(p=>({"@type":"Person",name:p.name,...(p.role?{jobTitle:p.role}:{})})))}:{}),
       ...(data.research?.length?{knowsAbout:data.research.map(r=>r.title)}:{})}
   ];
-  return {title,name,description,shareTitle:s.shareTitle||title,shareDescription:s.shareDescription||description,shareImage:s.shareImage,structured:{"@context":"https://schema.org","@graph":graph}};
+  const home={title,name,description,url:CANONICAL,shareTitle:s.shareTitle||title,shareDescription:s.shareDescription||description,shareImage:s.shareImage,structured:{"@context":"https://schema.org","@graph":graph}};
+  if (!SECTIONS.includes(section)) return home;
+  const label=s[section+"Heading"];
+  const pageUrl=CANONICAL+section+"/";
+  const pageTitle=label+"｜"+s.groupName;
+  const summary=sectionSummary(data,section);
+  const detail=summary?s.groupName+"的"+label+"："+summary:s.groupName+"的"+label+"。";
+  const pageDescription=Array.from(detail.replace(/\s+/g," ").trim()).slice(0,160).join("");
+  graph.push({"@type":"WebPage","@id":pageUrl+"#webpage",url:pageUrl,name:pageTitle,description:pageDescription,inLanguage:"zh-Hant",isPartOf:{"@id":CANONICAL+"#website"},about:{"@id":CANONICAL+"#group"}});
+  return {...home,url:pageUrl,title:pageTitle,description:pageDescription,shareTitle:pageTitle,shareDescription:pageDescription};
 }

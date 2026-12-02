@@ -93,30 +93,34 @@
 
   const anchor = (url,label) => url ? '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>' : esc(label);
   function renderSettings(s) {
-    document.title = s.searchTitle || s.groupName+"｜"+s.affiliation;
-    document.querySelector('meta[name="description"]').setAttribute("content",s.description);
-    for (const id of ["affiliation","groupName","groupNameEn","tagline","intro"]) $(id).textContent=s[id];
+    const section=document.documentElement.dataset.section;
+    document.title = section ? s[section+"Heading"]+"｜"+s.groupName : s.searchTitle || s.groupName+"｜"+s.affiliation;
+    if (!section) document.querySelector('meta[name="description"]').setAttribute("content",s.description||s.intro);
+    for (const id of ["affiliation","groupName","groupNameEn","tagline","intro"]) if ($(id)) $(id).textContent=s[id];
     $("brand").textContent=s.groupName;
-    $("joinText").textContent=s.join;
-    $("researchButton").textContent=s.researchButton;
-    $("joinButton").textContent=s.joinButton;
+    if ($("joinText")) $("joinText").textContent=s.join;
+    if ($("researchButton")) $("researchButton").textContent=s.researchButton;
+    if ($("joinButton")) $("joinButton").textContent=s.joinButton;
     for (const id of ["research","members","meetings","publications","notes","news","join","contact"]) {
       const label=s[id+"Heading"];
-      $(id+"Heading").textContent=label;
-      const link=document.querySelector('#nav a[href="#'+id+'"]');
+      if ($(id+"Heading")) $(id+"Heading").textContent=label;
+      const link=document.querySelector('#nav a[href="/'+id+'/"]');
       if (link) link.textContent=label;
     }
+    if ($("joinMail")) {
     $("joinMail").textContent=s.mailButton;
     $("joinMail").hidden=!s.email;
     if (s.email) $("joinMail").href="mailto:"+s.email;
     else $("joinMail").removeAttribute("href");
-    $("contactList").innerHTML=[
+    }
+    if ($("contactList")) $("contactList").innerHTML=[
       s.email?["Email",'<a href="mailto:'+esc(s.email)+'">'+esc(s.email)+'</a>']:null,
       s.address?["地址",esc(s.address)]:null,
       s.phone?["電話",esc(s.phone)]:null,
       s.github?["GitHub",anchor(s.github,s.github)]:null,
     ].filter(Boolean).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join("");
     const figure=$("researchVisual");
+    if (figure) {
     figure.hidden=!s.imageUrl;
     if (s.imageUrl) {
       const img='<img src="'+esc(s.imageUrl)+'" alt="'+esc(s.imageAlt)+'" loading="lazy" />';
@@ -126,6 +130,7 @@
         s.imageLicense?"licensed under "+anchor(s.imageLicenseLink,s.imageLicense):""].filter(Boolean).join(", ");
       figure.innerHTML=image+'<figcaption><strong>'+esc(s.imageTitle)+'</strong> '+esc(s.imageDescription)+(credit?' '+credit+'.':'')+'</figcaption>';
     } else figure.replaceChildren();
+    }
     $("footer").textContent="© "+new Date().getFullYear()+" "+s.groupName+"・"+s.affiliation;
   }
   function renderResearch(research) {
@@ -186,8 +191,13 @@
   }
   function renderSite(data) {
     if (data.source!=="google-sheets" || !data.settings || !["research","members","meetings","publications","news","notes","categories"].every(k=>Array.isArray(data[k]))) throw new Error("Invalid site data");
-    renderSettings(data.settings); renderResearch(data.research); renderMembers(data.members); renderMeetings(data.meetings);
-    renderPublications(data.publications); renderNews(data.news); renderResources(data.categories,data.notes);
+    renderSettings(data.settings);
+    if ($("researchList")) renderResearch(data.research);
+    if ($("memberList")) renderMembers(data.members);
+    if ($("meetingList")) renderMeetings(data.meetings);
+    if ($("pubList")) renderPublications(data.publications);
+    if ($("newsList")) renderNews(data.news);
+    if ($("resourcePanels")) renderResources(data.categories,data.notes);
     $("siteStatus").hidden=true;
     $("siteContent").hidden=false;
     $("nav").hidden=false;
@@ -198,7 +208,7 @@
     try {
       const embedded=$("site-data").textContent.trim();
       if (embedded) { renderSite(JSON.parse(embedded)); return; }
-      const response=await fetch(new URL("api/site-data",document.baseURI),{cache:"no-store",signal:AbortSignal.timeout(12000)});
+      const response=await fetch(new URL("/api/site-data",document.baseURI),{cache:"no-store",signal:AbortSignal.timeout(12000)});
       if (!response.ok) throw new Error("Site data unavailable");
       renderSite(await response.json());
     } catch (_) {
