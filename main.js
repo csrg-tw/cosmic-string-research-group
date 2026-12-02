@@ -21,8 +21,8 @@
             ${m.advisor ? `<p class="advisor">指導教授：${esc(m.advisor)}</p>` : ""}
             ${m.office ? `<p class="office">研究室：${esc(m.office)}</p>` : ""}
             ${m.email ? `<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : ""}
-            ${m.website ? `<a class="member-website" href="${esc(m.website)}" target="_blank" rel="noopener noreferrer">個人網頁 <span aria-hidden="true">↗</span></a>` : ""}
-            ${m.motto ? `<div class="member-motto" aria-label="座右銘"><span class="motto-mark" aria-hidden="true">“</span><blockquote>${esc(m.motto)}</blockquote></div>` : ""}</div>
+            ${m.website ? `<a class="member-website" href="${esc(m.website)}" target="_blank" rel="noopener noreferrer">個人網頁 <span aria-hidden="true">↗</span></a>` : ""}</div>
+            ${m.motto ? `<div class="member-motto" aria-label="座右銘"><span class="motto-mark" aria-hidden="true">“</span><blockquote>${esc(m.motto)}</blockquote></div>` : ""}
           </article>`
               )
               .join("")}</div>`
@@ -147,7 +147,7 @@
       try { const response=await fetch(note.file,{method:"HEAD"}); return response.ok?note:null; }
       catch (_) { return null; }
     }));
-    list.innerHTML=available.filter(Boolean).map(n=>'<article class="card note-card"><p class="note-category">'+esc(n.category)+'</p><h3><a href="'+esc(n.file)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(n.title)+'（開啟 PDF）">'+esc(n.title)+'</a></h3><p class="note-meta">'+[n.credit,n.date,n.pages? n.pages+" 頁":""].filter(Boolean).map(esc).join("・")+'</p></article>').join("")||empty;
+    list.innerHTML=available.filter(Boolean).map(n=>'<article class="card note-card"><h3><a href="'+esc(n.file)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(n.title)+'（開啟 PDF）">'+esc(n.title)+' <span class="note-open" aria-hidden="true">↗</span></a></h3>'+(n.category?'<p class="note-category">'+esc(n.category)+'</p>':"")+(n.credit?'<p class="note-meta">'+esc(n.credit)+'</p>':"")+'</article>').join("")||empty;
   }
   function renderResources(categories,notes) {
     const tabs=$("resourceTabs"), panels=$("resourcePanels");
