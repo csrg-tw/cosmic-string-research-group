@@ -75,7 +75,7 @@ nav a:hover { color: var(--accent); }
 .group-title { font-size: 18px; color: var(--muted); margin: 28px 0 14px; }
 .group-title:first-child { margin-top: 0; }
 .members { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.member { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: start; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.member { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; align-content: start; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
 .avatar { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 .member > div { min-width: 0; }
 .member h4 { margin: 0; font-size: 17px; }
