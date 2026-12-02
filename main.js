@@ -231,7 +231,7 @@
       const observer=new IntersectionObserver(entries=>{
         for(const entry of entries) if(entry.isIntersecting){entry.target.classList.add("reveal-in");observer.unobserve(entry.target);}
       },{threshold:.1});
-      document.querySelectorAll(".hero-copy, .hero-aside, .section h2, #research .card, .research-visual, .member, .meeting, .pub-year li, #news .news li, #join .wrap, #contact .wrap").forEach((el,i)=>{
+      document.querySelectorAll(".hero-copy, .section h2, #research .card, .research-visual, .member, .meeting, .pub-year li, #news .news li, #join .wrap, #contact .wrap").forEach((el,i)=>{
         el.style.setProperty("--reveal-delay",(i%4*35)+"ms");observer.observe(el);
       });
     }
