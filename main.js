@@ -104,7 +104,7 @@
     for (const id of ["research","members","meetings","publications","notes","news","join","contact"]) {
       const label=s[id+"Heading"];
       if ($(id+"Heading")) $(id+"Heading").textContent=label;
-      const link=document.querySelector('#nav a[href="/'+id+'/"]');
+      const link=document.querySelector('#nav a[href="#'+id+'"]');
       if (link) link.textContent=label;
     }
     if ($("joinMail")) {

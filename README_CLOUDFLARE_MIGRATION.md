@@ -42,3 +42,7 @@ Framework preset: None。Build command: node scripts/build.mjs。Build output di
 網站設定工作表可管理搜尋標題、搜尋網站名稱、搜尋網站別名、社群分享標題、社群分享摘要、社群分享圖片網址。未填寫的選填欄使用原網站名稱／介紹；分享圖片留空時不輸出圖片標記。網站名稱和 Organization 結構化資料、canonical、Open Graph 與 favicon 由 Pages 產生。預定正式網址為 https://csrg-tw.pages.dev/；目前遷移分支仍禁止搜尋收錄，須完成正式網站授權及驗收後才移除正式站 noindex。Google 實際搜尋結果由其系統決定。
 
 各主要區塊使用獨立網址（research、members、meetings、publications、notes、news、join、contact），並保留首頁原有區塊及錨點。建置使用同一 HTML 模板；各子頁的標題、摘要及內容由既有試算表產生，含獨立 canonical 及 WebPage 結構化資料。robots.txt 指向完整 sitemap，驗收前仍統一 noindex。Google Sitelinks 由搜尋演算法選擇，非固定顯示。
+
+## Single-page navigation restoration
+
+The original single-page layout and hash navigation are restored. The homepage still renders the complete public Sheets content on the server, with canonical and structured metadata. Former section URLs redirect to their corresponding homepage anchors; the sitemap lists the homepage only. The temporary noindex remains until the old-site cutover is prepared.
