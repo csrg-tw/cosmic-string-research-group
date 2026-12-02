@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow" />
   <title>研究小組網站</title>
   <meta name="description" content="" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261203-topology-view" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261203-research-visuals" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="" />
   <meta property="og:title" content="" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Regular.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-SemiBold.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Bold.css" />
-  <link rel="stylesheet" href="/style.css?v=20261203-topology-view" />
+  <link rel="stylesheet" href="/style.css?v=20261203-research-visuals" />
 </head>
 <body>
   <header class="topbar">
@@ -100,24 +100,25 @@
 
         <figure class="research-visual" id="researchVisual" hidden></figure>
         <section class="topology-demo" aria-labelledby="topologyTitle">
-  <div class="topology-head"><h3 id="topologyTitle">宇宙拓樸：三維環面 T³</h3><span class="topology-subtitle">基本域與週期性空間</span></div>
+  <div class="topology-head"><h3 id="topologyTitle">宇宙拓樸：三維環面 T³</h3><span class="topology-subtitle">最後散射面與匹配圓</span></div>
   <div class="topology-layout">
     <div class="topology-stage"><canvas id="topologyCanvas" role="img" aria-label="立方基本域及六個相鄰平移像；拖曳或以方向鍵旋轉視角" tabindex="0"></canvas></div>
     <div class="topology-info">
-      <p>立方基本域的三組對向面分別作平移識別。相鄰盒子是同一基本域在覆蓋空間中的平移像。</p>
+      <p>在立方三維環面中，觀察者的平移像具有相同半徑的最後散射面。若兩球面相交，同一交圓會在天空中形成一對匹配圓（matched circles）。</p>
       <div class="topology-equation" aria-label="座標按盒長 L 週期識別">(x, y, z) ≡ (x + n₁L, y + n₂L, z + n₃L)</div>
       <div class="topology-options" role="group" aria-label="展示範圍">
         <button type="button" id="topologyCell" aria-pressed="false">基本域</button>
-        <button type="button" id="topologyCopies" aria-pressed="true">相鄰平移像</button>
+        <button type="button" id="topologyCopies" aria-pressed="true">最後散射面</button>
       </div>
       <div class="topology-options" role="group" aria-label="對向面的識別">
-        <span class="topology-label">對向面</span>
+        <span class="topology-label">平移方向</span>
         <button type="button" data-axis="0" aria-pressed="true">x</button>
         <button type="button" data-axis="1" aria-pressed="false">y</button>
         <button type="button" data-axis="2" aria-pressed="false">z</button>
         <button type="button" id="topologyPause" aria-pressed="false">暫停旋轉</button>
       </div>
-      <div class="topology-key"><span><i class="key-domain"></i>基本域</span><span><i class="key-copy"></i>平移像</span><span><i class="key-point"></i>同一觀察者的像</span></div>
+<div class="topology-range"><label for="topologyRatio"><span>盒長／最後散射面半徑　L/χ<sub>LSS</sub></span><output id="topologyRatioValue">1.40</output></label><input id="topologyRatio" type="range" min="0.7" max="2.4" step="0.05" value="1.4"><div id="topologyResult" class="topology-result" aria-live="polite">交圓角半徑 α = 45.6°</div><small>cos α = L/(2χ<sub>LSS</sub>)</small></div>
+      <div class="topology-key"><span><i class="key-domain"></i>基本域</span><span><i class="key-sphere"></i>最後散射面</span><span><i class="key-circle"></i>交圓 C₊</span><span><i class="key-circle-pair"></i>對應圓 C₋</span></div>
       <a class="topology-reference" href="https://arxiv.org/abs/2606.24886" target="_blank" rel="noopener noreferrer">The Topology of the Universe ↗</a>
     </div>
   </div>
@@ -183,9 +184,9 @@
 
   </div>
   <script type="application/json" id="site-data"></script>
-  <script src="/string-network.js?v=20261203-topology-view"></script>
-  <script src="/main.js?v=20261203-topology-view"></script>
-  <script src="/sky-view.js?v=20261203-topology-view"></script>
-  <script src="/topology-view.js?v=20261203-topology-view"></script>
+  <script src="/string-network.js?v=20261203-research-visuals"></script>
+  <script src="/main.js?v=20261203-research-visuals"></script>
+  <script src="/sky-view.js?v=20261203-research-visuals"></script>
+  <script src="/topology-view.js?v=20261203-research-visuals"></script>
 </body>
 </html>
