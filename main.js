@@ -68,12 +68,12 @@
     const title = p.link
       ? `<a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>`
       : esc(p.title);
-    const status = p.status === "in preparation" ? ' <span class="pub-status">(in preparation)</span>' : "";
+    const status = p.status === "in preparation" ? '<span class="pub-status">In preparation</span>' : "";
     const meta = [
       p.authors ? esc(p.authors) : "",
       p.venue ? `<em>${esc(p.venue)}</em>` : "",
     ].filter(Boolean).join("．");
-    return `<li><span class="pub-title">${title}${status}</span>${meta ? `<span class="pub-meta">${meta}</span>` : ""}</li>`;
+    return `<li>${status}<span class="pub-title">${title}</span>${meta ? `<span class="pub-meta">${meta}</span>` : ""}</li>`;
   };
   const years = [...new Set(published.map((p) => p.year))].sort((a, b) => b - a);
   const pubGroups = years.map(
@@ -131,7 +131,7 @@
       const credit=[s.imageAuthor?"Image: "+anchor(s.imageAuthorLink,s.imageAuthor):"",
         s.imageSource?"via "+anchor(s.imageSourceLink,s.imageSource):"",
         s.imageLicense?"licensed under "+anchor(s.imageLicenseLink,s.imageLicense):""].filter(Boolean).join(", ");
-      figure.innerHTML=image+'<figcaption><strong>'+esc(s.imageTitle)+'</strong> '+esc(s.imageDescription)+(credit?' '+credit+'.':'')+'</figcaption>';
+      figure.innerHTML=image+'<figcaption><strong>'+esc(s.imageTitle)+'</strong> '+esc(s.imageDescription)+(credit?'<span class="image-credit">'+credit+'.</span>':'')+'</figcaption>';
     } else figure.replaceChildren();
     }
     $("footer").textContent="© "+new Date().getFullYear()+" "+s.groupName+"・"+s.affiliation;
@@ -184,7 +184,7 @@
       panel.append(more);
       let expanded=false; const limit=6,items=category.items;
       const render=()=>{
-        list.innerHTML=items.slice(0,expanded?items.length:limit).map(item=>'<a class="resource-item" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><span class="resource-title">'+esc(item.title)+'</span>'+((item.period||item.version)?'<span class="resource-period">'+esc(item.period||item.version)+'</span>':"")+'<span class="resource-description">'+esc(item.description)+'</span></a>').join("")||empty;
+        list.innerHTML=items.slice(0,expanded?items.length:limit).map(item=>'<a class="resource-item" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><span class="resource-item-head"><span class="resource-title">'+esc(item.title)+'</span>'+((item.period||item.version)?'<span class="resource-period">'+esc(item.period||item.version)+'</span>':"")+'</span><span class="resource-description">'+esc(item.description)+'</span></a>').join("")||empty;
         more.hidden=items.length<=limit; more.textContent=expanded?"收起":"顯示更多（"+Math.max(0,items.length-limit)+"）"; more.setAttribute("aria-expanded",String(expanded));
       };
       more.addEventListener("click",()=>{expanded=!expanded;render();}); render();
