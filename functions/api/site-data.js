@@ -8,7 +8,7 @@ export const SCHEMA = [
     ]
   },
   {
-    "range": "'成員名單'!A1:I",
+    "range": "'成員名單'!A1:K",
     "headers": [
       "姓名",
       "身分分組",
@@ -19,7 +19,8 @@ export const SCHEMA = [
       "Email",
       "排序",
       "研究顯示標籤"
-    ]
+    ],
+    "optionalHeaders": ["座右銘", "個人網頁"]
   },
   {
     "range": "'例行會議'!A1:E",
@@ -139,10 +140,11 @@ export const SETTING_KEYS = {
 };
 
 const text = value => String(value ?? "").trim();
-function table(valueRange, headers) {
+function table(valueRange, headers, optionalHeaders = []) {
   const [header, ...rows] = valueRange?.values || [];
   if (!header || headers.some((h, i) => text(header[i]) !== h)) throw new Error("Sheet header mismatch");
-  return rows.map(row => headers.map((_, i) => text(row[i]))).filter(row => row.some(Boolean));
+  const present = optionalHeaders.map((h,i) => { const actual=text(header[headers.length+i]); if(actual && actual!==h) throw new Error("Sheet header mismatch"); return actual===h; });
+  return rows.map(row => [...headers.map((_, i) => text(row[i])), ...present.map((yes,i)=>yes?text(row[headers.length+i]):"")]).filter(row => row.some(Boolean));
 }
 function order(value) { return value !== "" && Number.isFinite(Number(value)) ? Number(value) : Number.MAX_SAFE_INTEGER; }
 function ordered(rows, column) { return [...rows].sort((a,b) => order(a[column]) - order(b[column])); }
@@ -185,18 +187,18 @@ function uniqueMap(rows, keyIndex) {
 export function mapValueRanges(valueRanges) {
   if (!Array.isArray(valueRanges) || valueRanges.length !== SCHEMA.length) throw new Error("Missing spreadsheet ranges");
   const [newsRows, memberRows, meetingRows, publicationRows, settingRows, researchRows, noteRows, categoryRows, resourceRows, groupRows] =
-    SCHEMA.map((schema,i) => table(valueRanges[i],schema.headers));
+    SCHEMA.map((schema,i) => table(valueRanges[i],schema.headers,schema.optionalHeaders));
   const rawSettings = uniqueMap(settingRows,0);
   const settings = Object.fromEntries(Object.entries(SETTING_KEYS).map(([key,label]) => [key, rawSettings.get(label)?.[1] || ""]));
   required(settings.groupName); required(settings.affiliation);
   for (const key of ["shareImage","github","imageUrl","imageLink","imageAuthorLink","imageSourceLink","imageLicenseLink"]) settings[key] = webLink(settings[key]);
   const news = newsRows.map(([date,message]) => ({ date:newsDate(date), text:required(message) })).sort((a,b)=>b.date.localeCompare(a.date));
   const groups = new Map([...uniqueMap(ordered(groupRows,1),0).keys()].map(name=>[name,[]]));
-  for (const [name,group,role,topic,advisor,office,email,rank,topicLabel] of ordered(memberRows,7)) {
+  for (const [name,group,role,topic,advisor,office,email,rank,topicLabel,motto,website] of ordered(memberRows,7)) {
     required(name); required(group);
     // A newly named group appears even before its optional ordering row is added.
     if (!groups.has(group)) groups.set(group,[]);
-    groups.get(group).push({name,role,topic,advisor,office,email,topicLabel});
+    groups.get(group).push({name,role,topic,advisor,office,email,topicLabel,motto,website:webLink(website)});
   }
   const members = [...groups].map(([group,people])=>({group,people}));
   const meetings = ordered(meetingRows,4).map(([title,schedule,course,location])=>({title:required(title),schedule,course,location}));

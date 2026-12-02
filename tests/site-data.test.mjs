@@ -100,3 +100,16 @@ test("Live API calls exactly the ten Sheet ranges with read-only authorization",
     assert.equal(calls,2);
   }finally{globalThis.fetch=before;}
 });
+
+test("Member profile fields are optional during migration, and only web URLs are accepted",()=>{
+  const old=fixture();
+  assert.equal(mapValueRanges(old).members[0].people[0].motto,"");
+  const rows=fixture();
+  rows[1].values[0]=[...SCHEMA[1].headers,...SCHEMA[1].optionalHeaders];
+  rows[1].values[1].push("Quote <test>","https://example.com/profile");
+  rows[1].values[2].push("","javascript:alert(1)");
+  const [bob,alice]=mapValueRanges(rows).members[0].people;
+  assert.equal(alice.motto,"Quote <test>");
+  assert.equal(alice.website,"https://example.com/profile");
+  assert.equal(bob.website,"");
+});

@@ -20,7 +20,9 @@
             ${m.topic ? `<p class="topic">${esc(m.topicLabel || "研究興趣")}：${m.topicLabel === "近期研究課題" ? `<em class="research-topic-title">${esc(m.topic)}</em>` : esc(m.topic)}</p>` : ""}
             ${m.advisor ? `<p class="advisor">指導教授：${esc(m.advisor)}</p>` : ""}
             ${m.office ? `<p class="office">研究室：${esc(m.office)}</p>` : ""}
-            ${m.email ? `<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : ""}</div>
+            ${m.email ? `<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : ""}
+            ${m.website ? `<a class="member-website" href="${esc(m.website)}" target="_blank" rel="noopener noreferrer">個人網頁 <span aria-hidden="true">↗</span></a>` : ""}
+            ${m.motto ? `<div class="member-motto"><p class="motto-label">座右銘</p><blockquote>${esc(m.motto)}</blockquote></div>` : ""}</div>
           </article>`
               )
               .join("")}</div>`
