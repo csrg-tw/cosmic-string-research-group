@@ -113,3 +113,5 @@ test("Member profile fields are optional during migration, and only web URLs are
   assert.equal(alice.website,"https://example.com/profile");
   assert.equal(bob.website,"");
 });
+
+test("Meeting notes and resource versions are optional sheet fields",()=>{const rows=fixture();rows[2].values[0]=[...SCHEMA[2].headers,...SCHEMA[2].optionalHeaders];rows[2].values[1].push("Attendance note");rows[8].values[0]=[...SCHEMA[8].headers,...SCHEMA[8].optionalHeaders];rows[8].values[1].push("v1.2 · 2026");const data=mapValueRanges(rows);assert.equal(data.meetings[1].note,"Attendance note");assert.equal(data.categories[1].items[1].version,"v1.2 · 2026");});

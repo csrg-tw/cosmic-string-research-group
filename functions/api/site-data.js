@@ -23,14 +23,15 @@ export const SCHEMA = [
     "optionalHeaders": ["座右銘", "個人網頁"]
   },
   {
-    "range": "'例行會議'!A1:E",
+    "range": "'例行會議'!A1:F",
     "headers": [
       "會議名稱",
       "固定時間",
       "課程名稱",
       "地點",
       "排序"
-    ]
+    ],
+    "optionalHeaders": ["備註"]
   },
   {
     "range": "'論文發表'!A1:F",
@@ -79,7 +80,7 @@ export const SCHEMA = [
     ]
   },
   {
-    "range": "'外部資源'!A1:F",
+    "range": "'外部資源'!A1:G",
     "headers": [
       "分類代號",
       "名稱",
@@ -87,7 +88,8 @@ export const SCHEMA = [
       "連結",
       "期間",
       "排序"
-    ]
+    ],
+    "optionalHeaders": ["版本／年份"]
   },
   {
     "range": "'成員分組'!A1:B",
@@ -201,7 +203,7 @@ export function mapValueRanges(valueRanges) {
     groups.get(group).push({name,role,topic,advisor,office,email,topicLabel,motto,website:webLink(website)});
   }
   const members = [...groups].map(([group,people])=>({group,people}));
-  const meetings = ordered(meetingRows,4).map(([title,schedule,course,location])=>({title:required(title),schedule,course,location}));
+  const meetings = ordered(meetingRows,4).map(([title,schedule,course,location,rank,note])=>({title:required(title),schedule,course,location,note}));
   const publications = publicationRows.map(([title,yearText,authors,venue,link,status])=>{
     const year = yearText === "" ? null : Number(yearText);
     if (year !== null && (!Number.isInteger(year) || year<=0)) throw new Error("Invalid publication year");
@@ -218,12 +220,12 @@ export function mapValueRanges(valueRanges) {
     return {id,label:required(label),items:[]};
   });
   const byId = new Map(categories.map(category=>[category.id,category]));
-  for (const [id,title,description,url,period] of ordered(resourceRows,5)) {
+  for (const [id,title,description,url,period,rank,version] of ordered(resourceRows,5)) {
     const category = byId.get(id);
     if (!category || id==="notes") continue; // Deleting a category hides its associated resources.
     const link=webLink(url);
     if (!link) throw new Error("Invalid resource link");
-    category.items.push({title:required(title),description,url:link,period});
+    category.items.push({title:required(title),description,url:link,period,version});
   }
   return {source:"google-sheets",settings,research,members,meetings,publications,news,notes,categories};
 }

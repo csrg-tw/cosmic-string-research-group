@@ -22,7 +22,7 @@
             ${m.office ? `<p class="office">研究室：${esc(m.office)}</p>` : ""}
             ${m.email ? `<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : ""}
             ${m.website ? `<a class="member-website" href="${esc(m.website)}" target="_blank" rel="noopener noreferrer">個人網頁 <span aria-hidden="true">↗</span></a>` : ""}
-            ${m.motto ? `<div class="member-motto"><p class="motto-label">座右銘</p><blockquote>${esc(m.motto)}</blockquote></div>` : ""}</div>
+            ${m.motto ? `<div class="member-motto" aria-label="座右銘"><span class="motto-mark" aria-hidden="true">“</span><blockquote>${esc(m.motto)}</blockquote></div>` : ""}</div>
           </article>`
               )
               .join("")}</div>`
@@ -51,8 +51,9 @@
         .map((m) => `<article class="card meeting">
           <h3>${esc(m.title)}</h3>
           <div class="meeting-schedule">${meetingSchedule(m.schedule)}</div>
-          ${m.course || m.location ? `<div class="meeting-details">
+          ${m.course || m.location || m.note ? `<div class="meeting-details">
             ${m.course ? `<p class="meeting-course">${esc(m.course)}</p>` : ""}
+            ${m.note ? `<p class="meeting-note">${esc(m.note)}</p>` : ""}
             ${m.location ? `<p class="meeting-location">${esc(m.location)}</p>` : ""}
           </div>` : ""}
         </article>`)
@@ -183,7 +184,7 @@
       panel.append(more);
       let expanded=false; const limit=6,items=category.items;
       const render=()=>{
-        list.innerHTML=items.slice(0,expanded?items.length:limit).map(item=>'<a class="resource-item" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><span class="resource-title">'+esc(item.title)+'</span>'+(item.period?'<span class="resource-period">期間：'+esc(item.period)+'</span>':"")+'<span class="resource-description">'+esc(item.description)+'</span></a>').join("")||empty;
+        list.innerHTML=items.slice(0,expanded?items.length:limit).map(item=>'<a class="resource-item" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><span class="resource-title">'+esc(item.title)+'</span>'+((item.period||item.version)?'<span class="resource-period">'+esc(item.period||item.version)+'</span>':"")+'<span class="resource-description">'+esc(item.description)+'</span></a>').join("")||empty;
         more.hidden=items.length<=limit; more.textContent=expanded?"收起":"顯示更多（"+Math.max(0,items.length-limit)+"）"; more.setAttribute("aria-expanded",String(expanded));
       };
       more.addEventListener("click",()=>{expanded=!expanded;render();}); render();

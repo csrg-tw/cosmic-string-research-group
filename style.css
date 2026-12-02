@@ -86,7 +86,7 @@ nav a:hover { color: var(--accent); }
 .member a { display: block; margin-top: 2px; font-size: 13px; overflow-wrap: normal; word-break: normal; }
 .member .member-website { width: fit-content; max-width: 100%; margin-top: 6px; font-weight: 500; color: var(--accent); }
 .member .member-motto { margin-top: 12px; padding: 9px 0 2px 12px; border-left: 2px solid var(--accent); }
-.member .motto-label { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .08em; }
+.member .motto-mark { display: block; color: var(--accent); font-family: Georgia, serif; font-size: 32px; line-height: .75; height: 17px; }
 .member-motto blockquote { margin: 4px 0 0; font-family: var(--serif); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
 
 /* 例行 Meeting */
@@ -101,6 +101,7 @@ nav a:hover { color: var(--accent); }
 .meeting-details { margin-top: auto; min-height: 94px; padding-top: 16px; border-top: 1px solid var(--line); }
 .meeting-course { color: var(--text) !important; font-size: 15px; font-weight: 600; line-height: 1.6; }
 .meeting-location { color: var(--muted); font-size: 14px; margin-top: 4px !important; }
+.meeting .meeting-note { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
 @media (max-width: 760px) {
   .meetings { grid-template-columns: 1fr; }
   .meeting { min-height: 0; padding: 24px; }
@@ -167,7 +168,7 @@ nav a:hover { color: var(--accent); }
 .resource-item { display: block; padding: 16px 0; border-bottom: 1px solid var(--line); text-decoration: none; min-width: 0; }
 .resource-title { display: block; color: var(--text); font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
 .resource-description { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; line-height: 1.6; }
-.resource-period { display: block; margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.resource-period { display: block; margin-top: 2px; color: var(--accent); font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; }
 .resource-item:hover .resource-title { color: var(--accent); }
 .resource-more { margin-top: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--accent); padding: 8px 16px; font: inherit; font-size: 14px; cursor: pointer; }
 .resource-tab:focus-visible, .resource-item:focus-visible, .resource-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

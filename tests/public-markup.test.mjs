@@ -10,3 +10,5 @@ test("Optional member profiles render a quote and safe external link only when p
  assert.equal(html.split('class="member-motto"').length-1,1);
  assert.equal(html.split('class="member-website"').length-1,1);
 });
+
+test("Attendance note and compact resource metadata render in crawlable content",()=>{const data={settings:{},research:[],members:[],meetings:[{title:"Meeting",course:"Course",note:"Attendance note"}],publications:[],news:[],notes:[],categories:[{id:"software",label:"Software",items:[{title:"Tool",url:"https://example.com",description:"Test",version:"v1.2 · 2026"}]}]};const html=publicMarkup(data);assert.match(html.meetingList,/meeting-note.*Attendance note/);assert.match(html.resourcePanels,/v1\.2 · 2026/);});
