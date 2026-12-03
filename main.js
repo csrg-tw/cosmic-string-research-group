@@ -227,14 +227,7 @@
     let ticking=false;
     const queue=()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{update();ticking=false;});}};
     addEventListener("scroll",queue,{passive:true}); addEventListener("resize",queue); update();
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-      const observer=new IntersectionObserver(entries=>{
-        for(const entry of entries) if(entry.isIntersecting){entry.target.classList.add("reveal-in");observer.unobserve(entry.target);}
-      },{threshold:.1});
-      document.querySelectorAll(".hero-copy, .section h2, .topology-demo, #research .card, .research-visual, .member, .meeting, .pub-year li, #news .news li, #join .wrap, #contact .wrap").forEach((el,i)=>{
-        el.style.setProperty("--reveal-delay",(i%4*35)+"ms");observer.observe(el);
-      });
-    }
+
   }
   async function load() {
     try {
