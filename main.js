@@ -127,20 +127,6 @@
       s.phone?["電話",esc(s.phone)]:null,
       s.github?["GitHub",anchor(s.github,s.github)]:null,
     ].filter(Boolean).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join("");
-    const figure=$("researchVisual");
-    if (figure) {
-    figure.hidden=!s.imageUrl;
-    if (s.imageUrl) {
-      const img='<img src="'+esc(s.imageUrl)+'" alt="'+esc(s.imageAlt)+'" loading="lazy" />';
-      const image=s.imageLink?'<a href="'+esc(s.imageLink)+'" target="_blank" rel="noopener noreferrer">'+img+'</a>':img;
-      const credit=[s.imageAuthor?"Image: "+anchor(s.imageAuthorLink,s.imageAuthor):"",
-        s.imageSource?"via "+anchor(s.imageSourceLink,s.imageSource):"",
-        s.imageLicense?"licensed under "+anchor(s.imageLicenseLink,s.imageLicense):""].filter(Boolean).join(", ");
-      const sourceSimulation = s.imageLink && s.imageLink.includes('Cosmic_strings_evolution_during_the_expansion_of_the_Universe.webm');
-      if (sourceSimulation) { figure.innerHTML="<div class=\"network-stage\"><canvas id=\"stringNetwork\" role=\"img\" aria-label=\"程序生成的宇宙弦網路動態示意，含連續長弦與閉合迴圈\"></canvas><div class=\"network-fallback\" id=\"networkFallback\" hidden>瀏覽器不支援動態繪圖。</div></div><div class=\"network-meta\"><strong>宇宙弦網路動態示意</strong><button type=\"button\" id=\"networkToggle\" class=\"network-toggle\" aria-pressed=\"false\">暫停動畫</button></div><div class=\"network-toolbar\" role=\"group\" aria-label=\"宇宙弦視圖\"><button type=\"button\" class=\"network-toggle\" id=\"networkWide\" aria-pressed=\"true\">弦網路</button><button type=\"button\" class=\"network-toggle\" id=\"networkDetail\" aria-pressed=\"false\">迴圈特寫</button><button type=\"button\" class=\"network-toggle\" id=\"networkWaves\" aria-pressed=\"true\">重力波</button><span class=\"network-wave-key\">波前</span></div><div class=\"network-legend\"><span class=\"network-legend-label\">幾何弧長（無因次）</span><div class=\"network-legend-scale\"><div class=\"network-legend-bar\" aria-hidden=\"true\"></div><div class=\"network-legend-ticks\"><span>0.15</span><span>1.10</span><span>8</span></div></div></div><figcaption class=\"network-caption\">弦網路、迴圈振盪與重力波傳播示意。</figcaption>"; if(window.initStringNetwork)window.initStringNetwork(figure); }
-      else figure.innerHTML=image+'<figcaption><strong>'+esc(s.imageTitle)+'</strong> '+esc(s.imageDescription)+(credit?'<span class="image-credit">'+credit+'.</span>':'')+'</figcaption>';
-    } else figure.replaceChildren();
-    }
     $("footer").textContent="© "+new Date().getFullYear()+" "+s.groupName+"・"+s.affiliation;
   }
   function renderResearch(research) {
@@ -215,36 +201,9 @@
     document.documentElement.dataset.siteData="live";
     initVisualMotion();
     initFieldControls();
-    initLabTabs();
-  }
-  function initLabTabs() {
-    const tabs=[...document.querySelectorAll(".visual-lab-tabs [role=tab]")];
-    if(!tabs.length)return;
-    const activate=(index,focus=false)=>{
-      tabs.forEach((tab,i)=>{
-        const selected=i===index;
-        tab.setAttribute("aria-selected",String(selected));
-        tab.tabIndex=selected?0:-1;
-        const panel=$(tab.getAttribute("aria-controls"));
-        if(panel)panel.hidden=!selected;
-      });
-      if(focus)tabs[index].focus();
-    };
-    tabs.forEach((tab,index)=>{
-      tab.addEventListener("click",()=>activate(index));
-      tab.addEventListener("keydown",event=>{
-        let next;
-        if(event.key==="ArrowRight")next=(index+1)%tabs.length;
-        else if(event.key==="ArrowLeft")next=(index+tabs.length-1)%tabs.length;
-        else if(event.key==="Home")next=0;
-        else if(event.key==="End")next=tabs.length-1;
-        else return;
-        event.preventDefault();activate(next,true);
-      });
-    });
   }
   function initFieldControls() {
-    const hero=document.querySelector(".hero"), dialog=$("skyDialog"), open=$("openSky"), close=$("closeSky"), button=$("motionToggle");
+    const hero=document.querySelector(".cmb-join"), dialog=$("skyDialog"), open=$("openSky"), close=$("closeSky"), button=$("motionToggle");
     if(dialog&&open&&close){open.addEventListener("click",()=>{if(!dialog.open)dialog.showModal();});close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});}
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
     let paused=reduced.matches;

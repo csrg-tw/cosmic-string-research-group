@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow" />
   <title>研究小組網站</title>
   <meta name="description" content="" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261203-editorial-lab-v2" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261204-field-calculation" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="" />
   <meta property="og:title" content="" />
@@ -23,14 +23,14 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Regular.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-SemiBold.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Bold.css" />
-  <link rel="stylesheet" href="/style.css?v=20261203-editorial-lab-v2" />
+  <link rel="stylesheet" href="/style.css?v=20261204-field-calculation" />
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a href="#top" class="brand" id="brand"></a>
       <button class="menu-btn" id="menuBtn" hidden aria-label="開啟選單" aria-expanded="false">☰</button>
-      <nav id="nav" hidden>
+      <nav id="nav" aria-label="網站導覽" hidden>
         <a href="#research"></a>
         <a href="#members"></a>
         <a href="#meetings"></a>
@@ -48,7 +48,7 @@
   <div id="siteContent" hidden>
   <main id="top">
     <section class="hero">
-      <div class="cmb-field" aria-hidden="true"></div>
+      <div class="lattice-hero-art" aria-hidden="true"><img src="/science-media/global-string-network.svg" alt="" width="1200" height="1050"></div>
       <div class="wrap">
         <div class="hero-copy">
         <p class="eyebrow" id="affiliation"></p>
@@ -63,12 +63,10 @@
         </div>
 
       </div>
-      <div class="field-caption">
-          <span>Planck · CMB 2013</span>
-          <a href="https://planck.ipac.caltech.edu/image/planck13-002a" target="_blank" rel="noopener noreferrer">ESA / Planck Collaboration</a>
-          <button type="button" id="openSky">CMB 全天圖</button>
-          <button type="button" id="motionToggle" aria-pressed="false">暫停動態</button>
-        </div>
+      <div class="lattice-caption">
+        <span>Global U(1) · 80³ lattice</span>
+        <a href="#network-model">宇宙弦格點場演化快照 ↘</a>
+      </div>
     </section>
 
     <dialog class="sky-dialog" id="skyDialog" aria-labelledby="skyDialogTitle"><div class="sky-dialog-head"><h2 id="skyDialogTitle">CMB 全天圖</h2><button type="button" class="sky-close" id="closeSky">關閉</button></div><figure class="sky-showcase" id="skyShowcase">
@@ -93,74 +91,63 @@
           </figcaption>
         </figure></dialog>
 
-    <section id="research" class="section">
+    <section id="research" class="section" aria-labelledby="researchHeading">
       <div class="wrap">
         <h2 id="researchHeading"></h2>
         <div class="grid cards" id="researchList"></div>
 
-        <div class="visual-lab" aria-labelledby="visualLabTitle">
-          <div class="visual-lab-head">
-            <h3 id="visualLabTitle">研究視覺化</h3>
-            <div class="visual-lab-tabs" role="tablist" aria-label="研究視覺化主題">
-              <button type="button" id="labStringsTab" role="tab" aria-selected="true" aria-controls="labStrings" tabindex="0">宇宙弦</button>
-              <button type="button" id="labTopologyTab" role="tab" aria-selected="false" aria-controls="labTopology" tabindex="-1">宇宙拓樸</button>
-            </div>
-          </div>
-          <div id="labStrings" class="visual-lab-panel" role="tabpanel" aria-labelledby="labStringsTab">
-            <figure class="research-visual" id="researchVisual" hidden></figure>
-          </div>
-          <div id="labTopology" class="visual-lab-panel" role="tabpanel" aria-labelledby="labTopologyTab" hidden>
-            <section class="topology-demo" aria-labelledby="topologyTitle">
-  <div class="topology-head"><h3 id="topologyTitle">宇宙拓樸：三維環面 T³</h3><span class="topology-subtitle">最後散射面與匹配圓</span></div>
-  <div class="topology-layout">
-    <div class="topology-stage"><canvas id="topologyCanvas" role="img" aria-label="三維環面基本域、最後散射面及匹配圓；拖曳旋轉視角" tabindex="0"></canvas></div>
-    <div class="topology-info">
-      <p>三維環面的週期溫度場與最後散射面示意。相交的兩球面在觀察者天空中對應一對匹配圓（matched circles）。</p>
-      <div class="topology-equation" aria-label="座標按盒長 L 週期識別">(x, y, z) ≡ (x + n₁L, y + n₂L, z + n₃L)</div>
-      <div class="topology-options" role="group" aria-label="展示範圍">
-        <button type="button" id="topologyCell" aria-pressed="false">基本域</button>
-        <button type="button" id="topologyCopies" aria-pressed="true">最後散射面</button>
-      </div>
-      <div class="topology-options" role="group" aria-label="對向面的識別">
-        <span class="topology-label">平移方向</span>
-        <button type="button" data-axis="0" aria-pressed="true">x</button>
-        <button type="button" data-axis="1" aria-pressed="false">y</button>
-        <button type="button" data-axis="2" aria-pressed="false">z</button>
-        <button type="button" id="topologyPause" aria-pressed="false">暫停旋轉</button>
-      </div>
-<div class="topology-range"><label for="topologyRatio"><span>盒長／最後散射面半徑　L/χ<sub>LSS</sub></span><output id="topologyRatioValue">1.40</output></label><input id="topologyRatio" type="range" min="0.7" max="2.4" step="0.05" value="1.4"><div id="topologyResult" class="topology-result" aria-live="polite">交圓角半徑 α = 45.6°</div><small>cos α = L/(2χ<sub>LSS</sub>)</small></div>
-      <div class="topology-key"><span><i class="key-domain"></i>基本域</span><span><i class="key-sphere"></i>最後散射面</span><span><i class="key-circle"></i>交圓 C₊</span><span><i class="key-circle-pair"></i>對應圓 C₋</span></div>
-      <a class="topology-reference" href="https://arxiv.org/abs/2606.24886" target="_blank" rel="noopener noreferrer">The Topology of the Universe ↗</a>
-    </div>
-  </div>
-</section>
-          </div>
+        <div class="research-assets">
+          <figure class="spectrum-figure">
+            <div class="figure-label">STOCHASTIC GRAVITATIONAL-WAVE BACKGROUND</div>
+            <h3>宇宙弦隨機重力波背景</h3>
+            <img src="/science-media/loop-gw-spectrum.svg" alt="單一初生弦圈尺度模型計算的重力波背景頻譜，比較兩種宇宙弦張力，橫軸為頻率、縱軸為重力波能量密度參數" width="900" height="370" loading="lazy">
+            <figcaption>單一初生弦圈尺度模型 · α = 0.1 · Γ = 50 · 128 個 cusp 諧波。<br>平直 ΛCDM；弦圈產生率採固定無因次係數 C = 1。為獨立 Nambu–Goto 弦圈族群模型計算結果。</figcaption>
+            <details class="model-details">
+              <summary>模型與參數</summary>
+              <p>弦圈初生長度 ℓ = αtᵢ，產生率 R(tᵢ) = C/(αtᵢ⁴)，收縮率 dℓ/dt = −ΓGμ。對紅移後的各諧波貢獻積分得到 Ω<sub>GW</sub>(f)。Gμ = 10⁻¹¹、10⁻¹⁰；H₀ = 67.4 km s⁻¹ Mpc⁻¹，Ω<sub>m</sub> = 0.315，Ω<sub>r</sub> = 9.2 × 10⁻⁵。未納入相對論自由度變化。曲線為參數範例，非觀測限制。</p>
+              <a href="/science-media/loop-gw-spectrum-data.json" download>計算資料 JSON</a>
+            </details>
+          </figure>
+          <aside class="network-model" id="network-model" aria-labelledby="network-model-title">
+            <div class="figure-label">GLOBAL STRING FIELD EVOLUTION</div>
+            <h3 id="network-model-title">格點場演化</h3>
+            <p>複數純量場的相位繞數辨識出弦段。從同一個初始場計算兩個時間的格點快照。</p>
+            <figure class="later-network">
+              <img src="/science-media/global-string-network-later.svg" alt="同一全域宇宙弦場在稍後時刻的三維格點弦網路" width="1200" height="1050" loading="lazy">
+              <figcaption>t = 12.8（無因次）</figcaption>
+            </figure>
+            <details class="model-details">
+              <summary>模型與參數</summary>
+              <p>平直時空、週期邊界，80³ 格點，Δx = 0.75、Δt = 0.16、λ = 1、真空場值 = 1。初始隨機相位，前 60 步漸減阻尼。實部及虛部滿足 ∂ₜ²φᵢ = ∇²φᵢ − λ(|φ|²−1)φᵢ。首頁為 t = 9.6，圖中琥珀色為格點弧長小於盒長 0.6 倍的連通分量，其餘為青色；亮度表示視深。繪圖時平滑格點折線、分割週期邊界跨越。此為小尺度全域弦場試算，非宇宙膨脹中的 Nambu–Goto 網路。</p>
+              <a href="/science-media/global-string-network-data.json" download>格點弦段 JSON</a>
+            </details>
+          </aside>
         </div>
       </div>
     </section>
 
-    <section id="members" class="section alt">
+    <section id="members" class="section alt" aria-labelledby="membersHeading">
       <div class="wrap">
         <h2 id="membersHeading"></h2>
         <div id="memberList"></div>
       </div>
     </section>
 
-    <section id="meetings" class="section">
+    <section id="meetings" class="section" aria-labelledby="meetingsHeading">
       <div class="wrap">
         <h2 id="meetingsHeading"></h2>
         <div class="grid meetings" id="meetingList"></div>
       </div>
     </section>
 
-    <section id="publications" class="section alt">
+    <section id="publications" class="section alt" aria-labelledby="publicationsHeading">
       <div class="wrap">
         <h2 id="publicationsHeading"></h2>
-        <div id="pubList"></div>
+        <div class="publication-layout"><div id="pubList"></div><figure class="worldsheet-art"><img src="/science-media/loop-worldsheet.svg" alt="平直時空中 Nambu-Goto 封閉弦解析解的 x、y、時間世界面投影" width="590" height="680" loading="lazy"><figcaption>Nambu–Goto 閉合弦世界面 · (x, y, t) 投影</figcaption></figure></div>
       </div>
     </section>
 
-    <section id="notes" class="section">
+    <section id="notes" class="section" aria-labelledby="notesHeading">
       <div class="wrap">
         <h2 id="notesHeading"></h2>
         <div class="resource-tabs" id="resourceTabs" role="tablist" aria-label="學習資源分類"></div>
@@ -168,22 +155,29 @@
       </div>
     </section>
 
-    <section id="news" class="section alt">
+    <section id="news" class="section alt" aria-labelledby="newsHeading">
       <div class="wrap">
         <h2 id="newsHeading"></h2>
         <ul class="news" id="newsList"></ul>
       </div>
     </section>
 
-    <section id="join" class="section">
+    <section id="join" class="section cmb-join" aria-labelledby="joinHeading">
+      <div class="cmb-field" aria-hidden="true"></div>
       <div class="wrap">
         <h2 id="joinHeading"></h2>
         <p id="joinText"></p>
         <a class="btn primary" id="joinMail" hidden></a>
       </div>
+      <div class="field-caption">
+          <span>Planck · CMB 2013</span>
+          <a href="https://planck.ipac.caltech.edu/image/planck13-002a" target="_blank" rel="noopener noreferrer">ESA / Planck Collaboration</a>
+          <button type="button" id="openSky">CMB 全天圖</button>
+          <button type="button" id="motionToggle" aria-pressed="false">暫停動態</button>
+        </div>
     </section>
 
-    <section id="contact" class="section alt">
+    <section id="contact" class="section alt" aria-labelledby="contactHeading">
       <div class="wrap">
         <h2 id="contactHeading"></h2>
         <dl class="contact" id="contactList"></dl>
@@ -197,9 +191,7 @@
 
   </div>
   <script type="application/json" id="site-data"></script>
-  <script src="/string-network.js?v=20261203-editorial-lab-v2"></script>
-  <script src="/main.js?v=20261203-editorial-lab-v2"></script>
-  <script src="/sky-view.js?v=20261203-editorial-lab-v2"></script>
-  <script src="/topology-view.js?v=20261203-editorial-lab-v2"></script>
+  <script src="/main.js?v=20261204-field-calculation"></script>
+  <script src="/sky-view.js?v=20261204-field-calculation"></script>
 </body>
 </html>
