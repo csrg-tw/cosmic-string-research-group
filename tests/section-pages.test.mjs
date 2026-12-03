@@ -35,5 +35,7 @@ test("Preview retains canonical sitemap but is not indexable",()=>{
  assert.ok(sitemap.includes("<loc>"+CANONICAL+"</loc>"));
  assert.ok(read("robots.txt").includes("Disallow: /"));
  assert.ok(template.includes('name="robots" content="noindex,nofollow"'));
- assert.equal(read("_headers").trim(),"/*\n  X-Robots-Tag: noindex, nofollow");
+ assert.ok(read("_headers").includes("X-Frame-Options: DENY"));
+ assert.ok(read("_headers").includes("Content-Security-Policy:"));
+ assert.ok(read("_headers").includes("X-Robots-Tag: noindex"));
 });

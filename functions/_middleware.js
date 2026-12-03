@@ -1,3 +1,4 @@
+import { protect } from "./security.js";
 const PREVIEW_DATA_ORIGIN = "https://csrg-tw.pages.dev";
 async function getPreviewData() {
   const response=await fetch(PREVIEW_DATA_ORIGIN+"/api/site-data",{cache:"no-store",signal:AbortSignal.timeout(12000)});
@@ -10,7 +11,7 @@ import { sectionForPath, getSearchMetadata, jsonScript } from "./search-metadata
 import { publicMarkup } from "./public-markup.js";
 
 // Deliver crawlable title and introduction, and embed the same data for client rendering.
-export async function onRequest(context) {
+async function handleRequest(context) {
   const path=new URL(context.request.url).pathname;
   if(path==="/api/site-data" && context.request.method==="GET") {
     try { return Response.json(await getPreviewData(),{headers:{"cache-control":"no-store","x-robots-tag":"noindex"}}); } catch (_) { return Response.json({error:"Public data unavailable"},{status:503}); }
@@ -63,3 +64,5 @@ export async function onRequest(context) {
       .transform(new Response(original.body,{status:503,headers}));
   }
 }
+
+export function onRequest(context) { return protect(context, handleRequest); }
