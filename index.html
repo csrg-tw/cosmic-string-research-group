@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow" />
   <title>研究小組網站</title>
   <meta name="description" content="" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261204-field-calculation" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261204-layout-refine" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="" />
   <meta property="og:title" content="" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Regular.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-SemiBold.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Bold.css" />
-  <link rel="stylesheet" href="/style.css?v=20261204-field-calculation" />
+  <link rel="stylesheet" href="/style.css?v=20261204-layout-refine" />
 </head>
 <body>
   <header class="topbar">
@@ -48,7 +48,6 @@
   <div id="siteContent" hidden>
   <main id="top">
     <section class="hero">
-      <div class="lattice-hero-art" aria-hidden="true"><img src="/science-media/global-string-network.svg" alt="" width="1200" height="1050"></div>
       <div class="wrap">
         <div class="hero-copy">
         <p class="eyebrow" id="affiliation"></p>
@@ -61,11 +60,10 @@
           <a class="btn" id="joinButton" href="#join"></a>
         </div>
         </div>
-
-      </div>
-      <div class="lattice-caption">
-        <span>Global U(1) · 80³ lattice</span>
-        <a href="#network-model">宇宙弦格點場演化快照 ↘</a>
+        <figure class="lattice-hero-art">
+          <img src="/science-media/global-string-network.svg" alt="全域 U(1) 弦場格點模擬的三維弦網路投影" width="1080" height="900">
+          <figcaption class="lattice-caption">宇宙弦網路 · 全域弦場格點快照</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -96,33 +94,7 @@
         <h2 id="researchHeading"></h2>
         <div class="grid cards" id="researchList"></div>
 
-        <div class="research-assets">
-          <figure class="spectrum-figure">
-            <div class="figure-label">STOCHASTIC GRAVITATIONAL-WAVE BACKGROUND</div>
-            <h3>宇宙弦隨機重力波背景</h3>
-            <img src="/science-media/loop-gw-spectrum.svg" alt="單一初生弦圈尺度模型計算的重力波背景頻譜，比較兩種宇宙弦張力，橫軸為頻率、縱軸為重力波能量密度參數" width="900" height="370" loading="lazy">
-            <figcaption>單一初生弦圈尺度模型 · α = 0.1 · Γ = 50 · 128 個 cusp 諧波。<br>平直 ΛCDM；弦圈產生率採固定無因次係數 C = 1。為獨立 Nambu–Goto 弦圈族群模型計算結果。</figcaption>
-            <details class="model-details">
-              <summary>模型與參數</summary>
-              <p>弦圈初生長度 ℓ = αtᵢ，產生率 R(tᵢ) = C/(αtᵢ⁴)，收縮率 dℓ/dt = −ΓGμ。對紅移後的各諧波貢獻積分得到 Ω<sub>GW</sub>(f)。Gμ = 10⁻¹¹、10⁻¹⁰；H₀ = 67.4 km s⁻¹ Mpc⁻¹，Ω<sub>m</sub> = 0.315，Ω<sub>r</sub> = 9.2 × 10⁻⁵。未納入相對論自由度變化。曲線為參數範例，非觀測限制。</p>
-              <a href="/science-media/loop-gw-spectrum-data.json" download>計算資料 JSON</a>
-            </details>
-          </figure>
-          <aside class="network-model" id="network-model" aria-labelledby="network-model-title">
-            <div class="figure-label">GLOBAL STRING FIELD EVOLUTION</div>
-            <h3 id="network-model-title">格點場演化</h3>
-            <p>複數純量場的相位繞數辨識出弦段。從同一個初始場計算兩個時間的格點快照。</p>
-            <figure class="later-network">
-              <img src="/science-media/global-string-network-later.svg" alt="同一全域宇宙弦場在稍後時刻的三維格點弦網路" width="1200" height="1050" loading="lazy">
-              <figcaption>t = 12.8（無因次）</figcaption>
-            </figure>
-            <details class="model-details">
-              <summary>模型與參數</summary>
-              <p>平直時空、週期邊界，80³ 格點，Δx = 0.75、Δt = 0.16、λ = 1、真空場值 = 1。初始隨機相位，前 60 步漸減阻尼。實部及虛部滿足 ∂ₜ²φᵢ = ∇²φᵢ − λ(|φ|²−1)φᵢ。首頁為 t = 9.6，圖中琥珀色為格點弧長小於盒長 0.6 倍的連通分量，其餘為青色；亮度表示視深。繪圖時平滑格點折線、分割週期邊界跨越。此為小尺度全域弦場試算，非宇宙膨脹中的 Nambu–Goto 網路。</p>
-              <a href="/science-media/global-string-network-data.json" download>格點弦段 JSON</a>
-            </details>
-          </aside>
-        </div>
+
       </div>
     </section>
 
@@ -143,7 +115,7 @@
     <section id="publications" class="section alt" aria-labelledby="publicationsHeading">
       <div class="wrap">
         <h2 id="publicationsHeading"></h2>
-        <div class="publication-layout"><div id="pubList"></div><figure class="worldsheet-art"><img src="/science-media/loop-worldsheet.svg" alt="平直時空中 Nambu-Goto 封閉弦解析解的 x、y、時間世界面投影" width="590" height="680" loading="lazy"><figcaption>Nambu–Goto 閉合弦世界面 · (x, y, t) 投影</figcaption></figure></div>
+        <div id="pubList"></div>
       </div>
     </section>
 
@@ -191,7 +163,7 @@
 
   </div>
   <script type="application/json" id="site-data"></script>
-  <script src="/main.js?v=20261204-field-calculation"></script>
-  <script src="/sky-view.js?v=20261204-field-calculation"></script>
+  <script src="/main.js?v=20261204-layout-refine"></script>
+  <script src="/sky-view.js?v=20261204-layout-refine"></script>
 </body>
 </html>

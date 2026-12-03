@@ -42,5 +42,6 @@ test("Preview uses calculated media and moves the unchanged Planck image control
   assert.ok(!hero.includes("cmb-field"));
   assert.ok(join.includes("cmb-field")&&join.includes('id="openSky"')&&join.includes('id="motionToggle"'));
   assert.ok(!html.includes('id="topologyCanvas"')&&!html.includes("string-network.js")&&!html.includes("topology-view.js"));
-  assert.ok(html.includes("loop-gw-spectrum.svg")&&html.includes("loop-worldsheet.svg"));
+  assert.equal((html.match(/global-string-network\.svg/g)||[]).length,1);
+  assert.ok(!html.includes("loop-gw-spectrum.svg")&&!html.includes("loop-worldsheet.svg")&&!html.includes("research-assets")&&!html.includes("network-model"));
 });

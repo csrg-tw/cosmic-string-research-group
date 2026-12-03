@@ -14,3 +14,5 @@ Original calculations for this preview:
 
 No borrowed string simulation frames are deployed in this revision. The Planck images retain their original attribution.
 Archived non-deployed media: Chris Ringeval, Cosmic strings evolution during the expansion of the Universe (2018), https://commons.wikimedia.org/wiki/File:Cosmic_strings_evolution_during_the_expansion_of_the_Universe.webm ; CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ ; local excerpt 75-99 s of 240p transcode and poster, not used on this preview.
+
+Layout revision: only the original Planck imagery and one global U(1) snapshot are published. The view is regenerated from stored winding data using scripts/render-network-view.cjs. It uses an orthographic camera (yaw 0.92, pitch 0.31, roll 0.13 rad), with all periodic-cell segments fitted inside the image. The amber class denotes contractible components shorter than 0.6 box lengths; width and brightness denote visual depth only. SGWB and worldsheet files are retained in Git for future review, not displayed or deployed.
