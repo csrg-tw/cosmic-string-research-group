@@ -1,9 +1,10 @@
+import { protect } from "./security.js";
 import { getSiteData } from "./api/site-data.js";
 import { sectionForPath, getSearchMetadata, jsonScript } from "./search-metadata.js";
 import { publicMarkup } from "./public-markup.js";
 
 // Deliver crawlable title and introduction, and embed the same data for client rendering.
-export async function onRequest(context) {
+async function handleRequest(context) {
   const path=new URL(context.request.url).pathname;
   const section=sectionForPath(path);
   if (path!=="/" && path!=="/index.html" && !section) return context.next();
@@ -47,3 +48,5 @@ export async function onRequest(context) {
       .transform(new Response(original.body,{status:503,headers}));
   }
 }
+
+export function onRequest(context) { return protect(context, handleRequest); }

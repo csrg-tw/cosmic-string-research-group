@@ -36,7 +36,9 @@ test("Sitemap lists the canonical homepage only; HTML is indexable",()=>{
  assert.equal((sitemap.match(/<loc>/g)||[]).length,1);
  assert.ok(sitemap.includes("<loc>"+CANONICAL+"</loc>"));
  assert.ok(read("robots.txt").includes("Sitemap: "+CANONICAL+"sitemap.xml"));
- assert.equal(read("_headers").trim(),"/api/*\n  X-Robots-Tag: noindex");
+ assert.ok(read("_headers").includes("X-Frame-Options: DENY"));
+ assert.ok(read("_headers").includes("Content-Security-Policy:"));
+ assert.ok(read("_headers").includes("/api/*\n  X-Robots-Tag: noindex"));
 });
 
 test("Homepage metadata describes existing sections without creating indexable duplicate pages",()=>{
