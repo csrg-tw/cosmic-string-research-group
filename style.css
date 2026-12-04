@@ -341,3 +341,17 @@ body {background:linear-gradient(164deg,#101b24 0%,#1a2428 25%,#252727 58%,#1724
 @media(max-width:1120px){#memberList{grid-template-columns:1fr;gap:8px;}.group-title{margin-top:8px;}.hero h1{font-size:clamp(32px,4.3vw,48px);}}
 @media(max-width:900px){.content-spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;}#memberList>.members{grid-template-columns:minmax(0,1fr);gap:15px;}.hero-copy{width:54%;}}
 @media(max-width:760px){.hero-copy{width:100%;}.hero h1{font-size:clamp(30px,7vw,40px);}.hero .en{font-size:18px;}.hero .intro{font-size:14px;}#researchList{grid-template-columns:1fr;gap:21px;}.content-spread{display:block;padding:30px 0;}.research-activity{margin-top:34px;border-top:1px solid var(--line);padding-top:28px;}.research-activity>.section{padding:0!important;}.research-activity #publications{padding:25px 0 0!important;}.content-spread #members{padding:0!important;}.content-spread #members>.wrap{width:100%;}#memberList{gap:8px 0;}#memberList>.members{padding-bottom:10px;}#notes>.wrap,#news>.wrap{padding-top:24px;}}
+/* Camera motion and subtle interaction feedback. */
+.lattice-hero-art canvas {display:block;width:100%;height:auto;max-height:590px;object-fit:contain;}
+.lattice-caption {display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;}
+#networkMotion {appearance:none;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:3px;padding:4px 8px;cursor:pointer;line-height:1.5;}
+#networkMotion:hover {color:var(--paper);border-color:var(--link);}
+nav a {position:relative;text-decoration:none!important;transition:color .18s ease;}
+nav a::after {content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .22s ease;}
+nav a:hover::after,nav a[aria-current="location"]::after {transform:scaleX(1);}
+.btn,.resource-tab,.resource-more {transition:color .18s ease,background-color .18s ease,border-color .18s ease;}
+.resource-panel:not([hidden]) {animation:resource-enter .22s ease-out both;}
+@keyframes resource-enter {from {opacity:.68;transform:translateY(4px);}to {opacity:1;transform:none;}}
+[data-motion="paused"] .resource-panel:not([hidden]) {animation:none;}
+@media(max-width:760px){.lattice-hero-art canvas{max-height:320px;}.lattice-caption{justify-content:center;}}
+@media(prefers-reduced-motion:reduce){nav a,nav a::after,.btn,.resource-tab,.resource-more{transition:none;}.resource-panel:not([hidden]){animation:none;}}

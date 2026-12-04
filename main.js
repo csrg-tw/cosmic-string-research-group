@@ -203,12 +203,12 @@
     initFieldControls();
   }
   function initFieldControls() {
-    const hero=document.querySelector(".cmb-join"), dialog=$("skyDialog"), open=$("openSky"), close=$("closeSky"), button=$("motionToggle");
+    const hero=document.querySelector(".cmb-join"), dialog=$("skyDialog"), open=$("openSky"), close=$("closeSky"), button=$("motionToggle"), networkButton=$("networkMotion");
     if(dialog&&open&&close){open.addEventListener("click",()=>{if(!dialog.open)dialog.showModal();});close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});}
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
     let paused=reduced.matches;
-    const sync=()=>{document.documentElement.dataset.motion=paused||reduced.matches?"paused":"running";if(button){button.setAttribute("aria-pressed",String(paused||reduced.matches));button.textContent=paused||reduced.matches?"播放動態":"暫停動態";button.disabled=reduced.matches;}document.dispatchEvent(new Event("csrg-motion"));};
-    if(button)button.addEventListener("click",()=>{paused=!paused;sync();});
+    const sync=()=>{document.documentElement.dataset.motion=paused||reduced.matches?"paused":"running";for(const b of [button,networkButton])if(b){b.setAttribute("aria-pressed",String(paused||reduced.matches));b.textContent=paused||reduced.matches?"播放動態":"暫停動態";b.disabled=reduced.matches;}document.dispatchEvent(new Event("csrg-motion"));};
+    for(const b of [button,networkButton])if(b)b.addEventListener("click",()=>{paused=!paused;sync();});
     reduced.addEventListener("change",()=>{paused=reduced.matches;sync();});
     if(hero&&"ResizeObserver" in window)new ResizeObserver(()=>{const factor=innerWidth<=760?1.08:1.45;hero.style.setProperty("--cmb-period",String(hero.clientHeight*factor*2)+"px");}).observe(hero);
     sync();

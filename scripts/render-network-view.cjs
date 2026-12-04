@@ -14,6 +14,7 @@
   return unique.slice(1).map((t,i)=>{const u=unique[i],off=pos((u+t)/2).map(x=>N*Math.floor(x/N));return [pos(u).map((x,k)=>x-off[k]),pos(t).map((x,k)=>x-off[k])]});
  }
  const segments=f.chains.flatMap(c=>{const pts=smooth(c),small=c.winding.every(w=>w===0)&&c.pts.length-1<N*.6;return pts.slice(1).flatMap((b,i)=>split(pts[i],b).map(([A,B])=>({A,B,small})))});
+ fs.writeFileSync(path.join(root,"science-media/global-string-view.json"),JSON.stringify({frame:60,segments:segments.map(s=>[...s.A.map(v=>(v-N/2)/N),...s.B.map(v=>(v-N/2)/N),s.small?1:0])}));
  function make(yaw,pitch,roll){
  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),cr=Math.cos(roll),sr=Math.sin(roll);
  const project=p=>{let[x,y,z]=p.map(v=>(v-N/2)/N);let u=cy*x+sy*z,v=cy*z-sy*x,b=cp*y-sp*v,d=sp*y+cp*v;return [cr*u-sr*b,-(sr*u+cr*b),d]};
