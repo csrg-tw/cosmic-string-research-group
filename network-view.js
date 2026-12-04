@@ -4,7 +4,7 @@
  if(!canvas||!button||!image||!caption)return;
  const ctx=canvas.getContext("2d"),reduced=matchMedia("(prefers-reduced-motion: reduce)");
  if(!ctx)return;
- const W=1080,H=900,interval=1000/18,hold=1000;
+ const W=1080,H=900,interval=1000/4,hold=3000;
  let frames=[],loaded=false,loading=false,elapsed=0,previous=0,raf=0,visible=true,last=-1;
  const bins=Array.from({length:48},()=>[[],[]]);
  async function load(){
