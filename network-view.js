@@ -1,38 +1,61 @@
-// Camera sweep of a fixed calculated field snapshot, not physical time evolution.
+// Fixed-camera playback of numerically evolved U(1) lattice field snapshots.
 (async()=>{
- const canvas=document.getElementById("networkView"),button=document.getElementById("networkMotion"),figure=canvas?.closest("figure"),image=figure?.querySelector("img");
- if(!canvas||!button||!image)return;
+ const canvas=document.getElementById("networkView"),button=document.getElementById("networkMotion"),figure=canvas?.closest("figure"),image=figure?.querySelector("img"),caption=document.getElementById("networkCaption");
+ if(!canvas||!button||!image||!caption)return;
  const ctx=canvas.getContext("2d"),reduced=matchMedia("(prefers-reduced-motion: reduce)");
  if(!ctx)return;
- let segments;
- try{const r=await fetch("/science-media/global-string-view.json?v=20261204-motion");if(!r.ok)throw Error();const d=await r.json();if(d.frame!==60||!Array.isArray(d.segments)||!d.segments.length||d.segments.some(s=>s.length!==7||s.some(v=>!Number.isFinite(v))))throw Error();segments=d.segments;}catch{return;}
- const W=1080,H=900,p=new Float32Array(segments.length*6),bins=Array.from({length:32},()=>[[],[]]);
- function project(t){
-  const yaw=.92+.42*Math.sin(t),pitch=.31+.105*Math.sin(2*t),roll=.13,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),cr=Math.cos(roll),sr=Math.sin(roll);
-  let minX=Infinity,minY=Infinity,minZ=Infinity,maxX=-Infinity,maxY=-Infinity,maxZ=-Infinity;
-  for(let i=0;i<segments.length;i++){const s=segments[i];for(let k=0;k<2;k++){
-   const j=k*3,x=s[j],y=s[j+1],z=s[j+2],u=cy*x+sy*z,v=cy*z-sy*x,b=cp*y-sp*v,d=sp*y+cp*v,px=cr*u-sr*b,py=-(sr*u+cr*b),o=i*6+j;
-   p[o]=px;p[o+1]=py;p[o+2]=d;
-   minX=Math.min(minX,px);maxX=Math.max(maxX,px);minY=Math.min(minY,py);maxY=Math.max(maxY,py);minZ=Math.min(minZ,d);maxZ=Math.max(maxZ,d);
-  }}
-  return {minX,maxX,minY,maxY,minZ,maxZ};
+ const W=1080,H=900,interval=1000/18,hold=1000;
+ let frames=[],loaded=false,loading=false,elapsed=0,previous=0,raf=0,visible=true,last=-1;
+ const bins=Array.from({length:48},()=>[[],[]]);
+ async function load(){
+  if(loaded||loading||reduced.matches)return;
+  loading=true;
+  try{
+   const r=await fetch("/science-media/global-string-evolution.bin?v=20261204-evolution");if(!r.ok)throw Error("Frame data unavailable");
+   const buffer=await r.arrayBuffer(),v=new DataView(buffer);
+   if(v.getUint32(0,false)!==0x43535245)throw Error("Invalid frame header");
+   const count=v.getUint32(4,true);
+   if(count!==161)throw Error("Invalid frame count");
+   let off=8;const result=[];
+   for(let i=0;i<count;i++){
+    const step=v.getUint32(off,true),n=v.getUint32(off+4,true);off+=8;
+    if(step!==60+i||n<1||n>100000||off+n*9>buffer.byteLength)throw Error("Invalid frame");
+    result.push({step,n,offset:off});off+=n*9;
+   }
+   if(off!==buffer.byteLength)throw Error("Trailing frame data");
+   frames=result;view=v;loaded=true;sync();
+  }catch{frames=[];loaded=false;}finally{loading=false;}
  }
- let scale=Infinity;
- for(let i=0;i<=80;i++){const b=project(2*Math.PI*i/80);scale=Math.min(scale,(W-80)/(b.maxX-b.minX),(H-80)/(b.maxY-b.minY));}
- scale*=.985;
- let elapsed=0,prev=0,raf=0,visible=true,lastDraw=-Infinity;
- function draw(){
+ let view;
+ function draw(i){
   const ratio=Math.min(2,Math.max(1,devicePixelRatio||1));
   if(canvas.width!==Math.round(W*ratio)||canvas.height!==Math.round(H*ratio)){canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);}
-  const b=project(elapsed/68000*2*Math.PI),cx=W/2-scale*(b.minX+b.maxX)/2,cy=H/2-scale*(b.minY+b.maxY)/2;
+  const f=frames[i];if(!f)return;
   for(const pair of bins)for(const list of pair)list.length=0;
-  for(let i=0;i<segments.length;i++){const j=i*6,d=((p[j+2]+p[j+5])/2-b.minZ)/(b.maxZ-b.minZ||1);bins[Math.min(31,Math.max(0,Math.floor(d*32)))][segments[i][6]?1:0].push(j);}
+  for(let j=0;j<f.n;j++){const off=f.offset+j*9,d=view.getUint8(off+8);bins[d&63][d>>6].push(off);}
   ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);ctx.lineCap="round";ctx.lineJoin="round";
-  for(let i=0;i<bins.length;i++){const d=i/31;ctx.globalAlpha=.28+.7*d;for(let k=0;k<2;k++){if(!bins[i][k].length)continue;ctx.strokeStyle=k?"#e2b58c":"#b3cfdb";ctx.lineWidth=1.15+2*d+(k?.3:0);ctx.beginPath();for(const j of bins[i][k]){ctx.moveTo(cx+scale*p[j],cy+scale*p[j+1]);ctx.lineTo(cx+scale*p[j+3],cy+scale*p[j+4]);}ctx.stroke();}}ctx.globalAlpha=1;
+  for(let d=0;d<48;d++){const z=d/47;ctx.globalAlpha=.28+.7*z;for(let k=0;k<2;k++){
+   if(!bins[d][k].length)continue;
+   ctx.strokeStyle=k?"#e2b58c":"#b3cfdb";ctx.lineWidth=1.15+2*z+(k?.3:0);ctx.beginPath();
+   for(const o of bins[d][k]){ctx.moveTo(view.getUint16(o,true)/16,view.getUint16(o+2,true)/16);ctx.lineTo(view.getUint16(o+4,true)/16,view.getUint16(o+6,true)/16);}
+   ctx.stroke();
+  }}ctx.globalAlpha=1;last=i;canvas.dataset.step=String(f.step);
  }
- const running=()=>visible&&!document.hidden&&!reduced.matches&&document.documentElement.dataset.motion==="running";
- function tick(now){raf=0;if(!running()){prev=0;return;}if(prev)elapsed+=Math.min(100,now-prev);prev=now;if(now-lastDraw>=1000/30){draw();lastDraw=now;}raf=requestAnimationFrame(tick);}
- function sync(){if(raf)cancelAnimationFrame(raf);raf=0;prev=0;if(reduced.matches){image.hidden=false;canvas.hidden=true;button.hidden=true;return;}draw();image.hidden=true;canvas.hidden=false;button.hidden=false;if(running())raf=requestAnimationFrame(tick);}
- if("IntersectionObserver" in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync();},{threshold:0}).observe(figure);
- document.addEventListener("csrg-motion",sync);document.addEventListener("visibilitychange",sync);reduced.addEventListener("change",sync);window.addEventListener("resize",()=>{if(!canvas.hidden)draw();},{passive:true});sync();
+ function index(){return Math.min(frames.length-1,Math.floor(elapsed/interval));}
+ const running=()=>loaded&&visible&&!document.hidden&&!reduced.matches&&document.documentElement.dataset.motion==="running";
+ function tick(now){
+  raf=0;if(!running()){previous=0;return;}
+  if(previous)elapsed=(elapsed+Math.min(100,now-previous))%(frames.length*interval+hold);previous=now;
+  const i=index();if(i!==last)draw(i);raf=requestAnimationFrame(tick);
+ }
+ function sync(){
+  if(raf)cancelAnimationFrame(raf);raf=0;previous=0;
+  if(reduced.matches||!loaded){image.hidden=false;canvas.hidden=true;button.hidden=true;caption.textContent="\u5b87\u5b99\u5f26\u7db2\u8def \u00b7 \u5168\u57df\u5f26\u5834\u683c\u9ede\u5feb\u7167";return;}
+  draw(index());image.hidden=true;canvas.hidden=false;button.hidden=false;caption.textContent="\u5b87\u5b99\u5f26\u7db2\u8def \u00b7 \u5168\u57df\u5f26\u5834\u683c\u9ede\u6f14\u5316";
+  if(running())raf=requestAnimationFrame(tick);
+ }
+ if("IntersectionObserver" in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync();if(visible)void load();},{threshold:0}).observe(figure);
+ document.addEventListener("csrg-motion",sync);document.addEventListener("visibilitychange",sync);
+ reduced.addEventListener("change",()=>{sync();void load();});
+ window.addEventListener("resize",()=>{if(loaded&&!canvas.hidden)draw(index());},{passive:true});void load();
 })();

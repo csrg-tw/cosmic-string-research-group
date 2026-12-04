@@ -45,3 +45,30 @@ test("Preview uses calculated media and moves the unchanged Planck image control
   assert.equal((html.match(/global-string-network\.svg/g)||[]).length,1);
   assert.ok(!html.includes("loop-gw-spectrum.svg")&&!html.includes("loop-worldsheet.svg")&&!html.includes("research-assets")&&!html.includes("network-model"));
 });
+
+test("Evolution contains consecutive solver frames with conserved winding and bounded projected coordinates",()=>{
+ const metadata=JSON.parse(read("science-media/global-string-evolution-metadata.json"));
+ const bytes=readFileSync(new URL("../science-media/global-string-evolution.bin",import.meta.url));
+ assert.equal(bytes.toString("ascii",0,4),"CSRE");
+ assert.equal(bytes.readUInt32LE(4),161);
+ assert.equal(metadata.frameCount,161);
+ assert.equal(metadata.stats[0].edges,network.frames[0].edges);
+ assert.ok(metadata.stats.at(-1).edges<metadata.stats[0].edges);
+ let offset=8;
+ for(const [i,stat] of metadata.stats.entries()){
+   assert.equal(stat.step,60+i);
+   assert.equal(stat.maxDiv,0);
+   assert.equal(stat.fallback,0);
+   assert.equal(bytes.readUInt32LE(offset),stat.step);
+   const n=bytes.readUInt32LE(offset+4);offset+=8;
+   assert.equal(n,stat.segments);
+   for(let j=0;j<n;j++){
+     for(let k=0;k<4;k++)assert.ok(bytes.readUInt16LE(offset+2*k)<=(k%2?900:1080)*16);
+     const color=bytes[offset+8];assert.ok((color&63)<48&&color<128);
+     offset+=9;
+   }
+   if(stat.energy!==null)assert.ok(Math.abs(stat.energy/metadata.stats[0].energy-1)<.05);
+ }
+ assert.equal(offset,bytes.length);
+ assert.ok(read("scripts/build.mjs").includes("global-string-evolution.bin"));
+});

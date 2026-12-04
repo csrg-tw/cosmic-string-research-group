@@ -375,3 +375,12 @@ nav a:hover::after,nav a[aria-current="location"]::after {transform:scaleX(1);}
   .resource-item,.resource-item::after,.note-card,.note-card h3 a,.resource-title,.member-website,.map-link,.field-caption button,.sky-controls button,.sky-close,#networkMotion,#research .card {transition:none;}
   #research .card:hover,.note-card:hover {transform:none;}
 }
+/* On small screens, expose the observed sky below the readable join text. */
+@media(max-width:760px) {
+  main>#join.cmb-join {min-height:0;padding:48px 0 20px!important;display:block;}
+  #join .cmb-field {inset:auto 0 0;height:clamp(255px,76vw,340px);background:#17242c;}
+  #join .cmb-field::before {background-size:auto 100%;opacity:.94;filter:saturate(.9);}
+  #join .cmb-field::after {background:linear-gradient(180deg,#17242c 0%,#17242c66 15%,transparent 30%,transparent 70%,#17242ccc 94%,#17242c 100%);}
+  #join::after {content:none;}
+  #join .field-caption {padding-top:clamp(178px,53vw,245px);margin:14px var(--gutter) 0;}
+}

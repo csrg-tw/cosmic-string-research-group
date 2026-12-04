@@ -23,6 +23,7 @@ function extract(){
  return {edges:edges.length,chains,amb,maxDiv,loops:chains.filter(c=>c.closed&&c.winding.every(v=>!v)).length,winding:chains.filter(c=>c.closed&&c.winding.some(v=>v)).length}
 }
 function energy(){let sum=0;for(let z=0;z<N;z++)for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=x+y*N+z*S;const j=[xp[x]+y*N+z*S,x+xp[y]*N+z*S,x+y*N+xp[z]*S];let grad=0;for(const k of j)grad+=(a[k]-a[i])**2+(b[k]-b[i])**2;sum+=.5*(pa[i]**2+pb[i]**2)+.5*inv*grad+lambda/4*(a[i]**2+b[i]**2-1)**2;}return sum*dx**3;}
-let frames=[];for(let step=0;step<=160;step++){if([60,80,100,120,140,160].includes(step)){let f=extract();console.log(JSON.stringify({step,edges:f.edges,chains:f.chains.length,loops:f.loops,winding:f.winding,amb:f.amb,maxDiv:f.maxDiv}));frames.push({step,energy:energy(),...f})}if(step<160)advance(step)}
-fs.writeFileSync(path.join(require('node:os').tmpdir(),'csrg-global-field-result.json'),JSON.stringify({N,dx,dt,lambda,seed,frames}));
+const evolution=process.argv.includes("--evolution")?require("./export-string-evolution.cjs"):null;
+let frames=[];const lastStep=evolution?220:160;for(let step=0;step<=lastStep;step++){if(evolution&&step>=60){evolution.capture({N,a,b,step,energy:step%20===0?energy():null});}else if(!evolution&&[60,80,100,120,140,160].includes(step)){let f=extract();console.log(JSON.stringify({step,edges:f.edges,chains:f.chains.length,loops:f.loops,winding:f.winding,amb:f.amb,maxDiv:f.maxDiv}));frames.push({step,energy:energy(),...f})}if(step<lastStep)advance(step)}
+if(evolution)evolution.finish({N,dx,dt,lambda,seed});else fs.writeFileSync(path.join(require('node:os').tmpdir(),'csrg-global-field-result.json'),JSON.stringify({N,dx,dt,lambda,seed,frames}));
 })();

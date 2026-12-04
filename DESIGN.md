@@ -27,3 +27,5 @@ Additional design references consulted in the preceding design study:
 These are references, not installed dependencies or imported templates.
 
 Motion preference: preserve earlier motion effects alongside new animations. Keep scientific motion faithful to the underlying data; avoid using layout shifts or fabricated physical evolution as visual effects.
+
+Mobile/evolution revision: expose the CMB below the join text on narrow screens. Replace the fixed-snapshot camera sweep with playback of 161 numerical field-evolution frames at a fixed projection. No additional scientific display blocks. Retain motion preferences and interactions.

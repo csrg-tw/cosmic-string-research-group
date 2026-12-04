@@ -210,7 +210,7 @@
     const sync=()=>{document.documentElement.dataset.motion=paused||reduced.matches?"paused":"running";for(const b of [button,networkButton])if(b){b.setAttribute("aria-pressed",String(paused||reduced.matches));b.textContent=paused||reduced.matches?"播放動態":"暫停動態";b.disabled=reduced.matches;}document.dispatchEvent(new Event("csrg-motion"));};
     for(const b of [button,networkButton])if(b)b.addEventListener("click",()=>{paused=!paused;sync();});
     reduced.addEventListener("change",()=>{paused=reduced.matches;sync();});
-    if(hero&&"ResizeObserver" in window)new ResizeObserver(()=>{const factor=innerWidth<=760?1.08:1.45;hero.style.setProperty("--cmb-period",String(hero.clientHeight*factor*2)+"px");}).observe(hero);
+    if(hero&&"ResizeObserver" in window){const field=hero.querySelector(".cmb-field")||hero;new ResizeObserver(()=>{const factor=innerWidth<=760?1:1.45;hero.style.setProperty("--cmb-period",String(field.clientHeight*factor*2)+"px");}).observe(field);}
     sync();
   }
   function initVisualMotion() {
