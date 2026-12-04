@@ -1,7 +1,7 @@
 // Export a fixed-camera time series from the same U(1) field solver.
 // Face positions are piecewise-linear zeros on triangulated plaquettes.
 // Ambiguous cubes are displayed as neutral branches, not resolved into invented loops.
-const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),zlib=require("node:zlib");
 const W=1080,H=900,margin=35,yaw=.92,pitch=.31,roll=.13;
 const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),cr=Math.cos(roll),sr=Math.sin(roll);
 function project(x,y,z){const u=cy*x+sy*z,v=cy*z-sy*x,b=cp*y-sp*v;return [cr*u-sr*b,-(sr*u+cr*b),sp*y+cp*v];}
@@ -61,15 +61,16 @@ function capture({N,a,b,step,energy}){
  const buf=Buffer.allocUnsafe(8+9*lines.length);buf.writeUInt32LE(step,0);buf.writeUInt32LE(lines.length,4);
  let o=8;for(const [A,B,d,small] of lines){for(const v of [W/2+A[0]*scale,H/2+A[1]*scale,W/2+B[0]*scale,H/2+B[1]*scale]){assert.ok(v>=0&&v<=W);buf.writeUInt16LE(Math.round(v*16),o);o+=2;}buf[o++]=d+(small?64:0);}
  parts.push(buf);stats.push({step,edges,segments:lines.length,ambiguous,maxDiv,fallback,smallComponents:[...comps.values()].filter(c=>!c.amb&&c.edges<N*.6).length,energy});
- if(step%30===0)console.log(JSON.stringify(stats.at(-1)));
+ if(step%180===0)console.log(JSON.stringify(stats.at(-1)));
 }
 function finish(params){
  assert.ok(parts.length>=100);
  const header=Buffer.alloc(8);header.write("CSRE");header.writeUInt32LE(parts.length,4);
  const output=path.join(__dirname,"../science-media");
  const raw=Buffer.concat([header,...parts]);
- fs.writeFileSync(path.join(output,"global-string-evolution.bin"),raw);
- fs.writeFileSync(path.join(output,"global-string-evolution-metadata.json"),JSON.stringify({...params,camera:{yaw,pitch,roll,scale,W,H},frameCount:parts.length,stats},null,2)+"\n");
- console.log(JSON.stringify({frames:parts.length,rawBytes:raw.length,first:stats[0],last:stats.at(-1),maxAmbiguous:Math.max(...stats.map(s=>s.ambiguous)),maxFallback:Math.max(...stats.map(s=>s.fallback))}));
+ const compressed=zlib.gzipSync(raw,{level:6});
+ fs.writeFileSync(path.join(output,"global-string-evolution.bin"),compressed);
+ fs.writeFileSync(path.join(output,"global-string-evolution-metadata.json"),JSON.stringify({...params,camera:{yaw,pitch,roll,scale,W,H},frameCount:parts.length,compression:"gzip",stats},null,2)+"\n");
+ console.log(JSON.stringify({frames:parts.length,rawBytes:raw.length,compressedBytes:compressed.length,first:stats[0],last:stats.at(-1),maxAmbiguous:Math.max(...stats.map(s=>s.ambiguous)),maxFallback:Math.max(...stats.map(s=>s.fallback))}));
 }
 module.exports={capture,finish};

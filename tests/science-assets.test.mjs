@@ -2,6 +2,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {gunzipSync} from "node:zlib";
 const read=f=>readFileSync(new URL("../"+f,import.meta.url),"utf8");
 const network=JSON.parse(read("science-media/global-string-network-data.json"));
 const spectrum=JSON.parse(read("science-media/loop-gw-spectrum-data.json"));
@@ -48,15 +49,16 @@ test("Preview uses calculated media and moves the unchanged Planck image control
 
 test("Evolution contains consecutive solver frames with conserved winding and bounded projected coordinates",()=>{
  const metadata=JSON.parse(read("science-media/global-string-evolution-metadata.json"));
- const bytes=readFileSync(new URL("../science-media/global-string-evolution.bin",import.meta.url));
+ const bytes=gunzipSync(readFileSync(new URL("../science-media/global-string-evolution.bin",import.meta.url)));
  assert.equal(bytes.toString("ascii",0,4),"CSRE");
- assert.equal(bytes.readUInt32LE(4),161);
- assert.equal(metadata.frameCount,161);
- assert.equal(metadata.stats[0].edges,network.frames[0].edges);
+ assert.equal(bytes.readUInt32LE(4),961);
+ assert.equal(metadata.frameCount,961);
+ assert.equal(metadata.dt,network.dt/6);
+ assert.ok(Math.abs(metadata.stats[0].edges/network.frames[0].edges-1)<.05);
  assert.ok(metadata.stats.at(-1).edges<metadata.stats[0].edges);
  let offset=8;
  for(const [i,stat] of metadata.stats.entries()){
-   assert.equal(stat.step,60+i);
+   assert.equal(stat.step,360+i);
    assert.equal(stat.maxDiv,0);
    assert.equal(stat.fallback,0);
    assert.equal(bytes.readUInt32LE(offset),stat.step);
