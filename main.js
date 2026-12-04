@@ -217,8 +217,13 @@
     const links=[...document.querySelectorAll("#nav a[href^='#']")];
     const sections=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
     const update=()=>{
-      let current="";
-      for (const section of sections) if (section.getBoundingClientRect().top<=Math.min(innerHeight*.35,180)) current="#"+section.id;
+      let current="", closest=-Infinity;
+      const threshold=Math.min(innerHeight*.35,180);
+      for (const section of sections) {
+        const top=section.getBoundingClientRect().top;
+        const hash="#"+section.id;
+        if(top<=threshold && (top>closest+1 || (Math.abs(top-closest)<=1 && location.hash===hash))) { current=hash; closest=top; }
+      }
       const maxScroll=Math.max(0,document.documentElement.scrollHeight-innerHeight);
       if(maxScroll>0 && scrollY>=maxScroll-4 && sections.length) current="#"+sections[sections.length-1].id;
       document.documentElement.style.setProperty("--reading-progress",String(maxScroll?Math.max(0,Math.min(1,scrollY/maxScroll)):0));
@@ -226,7 +231,7 @@
     };
     let ticking=false;
     const queue=()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{update();ticking=false;});}};
-    addEventListener("scroll",queue,{passive:true}); addEventListener("resize",queue); update();
+    addEventListener("scroll",queue,{passive:true}); addEventListener("resize",queue); addEventListener("hashchange",queue); update();
 
   }
   async function load() {

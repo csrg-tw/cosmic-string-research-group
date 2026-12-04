@@ -15,3 +15,13 @@ References consulted:
 - https://github.com/samber/cc-skills/tree/main/skills/frontend-design-deslop
 
 Design decisions above are project-specific adaptations, not imported templates. Third-party skill files are not installed or executed.
+
+## Observatory revision
+Compared three locally rendered prototypes against the previous site using real public data: dark observation, light editorial, and an enlarged title/network composition. Chose dark observation for continuity with Planck; adjusted the member directory and research activity into one desktop spread, keeping all section IDs and preserving the existing CMB and original calculated network. Mobile stacks sections in document order. No extra scientific graphics or model explanations.
+Additional design references consulted in the preceding design study:
+- https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+- https://github.com/leonxlnx/taste-skill
+- https://github.com/pbakaus/impeccable
+- https://github.com/MengTo/Skills
+- https://github.com/bergside/awesome-design-skills
+These are references, not installed dependencies or imported templates.
