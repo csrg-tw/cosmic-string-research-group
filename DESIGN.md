@@ -8,7 +8,7 @@ Visual tokens: ink #141b20, reading surface #1c2022, paper #eae8df, muted #b9c1c
 
 Composition: shared 1160px measure with fluid gutters; header and section edges consistent. The entire network projection is in the first screen, not clipped or repeated. Research uses unnumbered topic prose, member directory uses group labels and natural-height entries, meetings and publication titles use research-oriented layouts, resources use functional tabs. Do not enforce one section template. Continuous subtle charcoal background; CMB fades into it, not a framed card. Only genuine content groupings use separators. Existing content and section IDs remain unchanged.
 
-Implementation: replace accumulated CSS overrides with one coherent stylesheet. Keep existing API, static data, and security/noindex settings. Preserve reduced-motion and keyboard navigation. Remove generic reveal and scroll progress decoration, keep Planck animation and navigation active state. Browser testing in Edge at desktop and mobile widths, not a claim of Safari verification.
+Implementation: replace accumulated CSS overrides with one coherent stylesheet. Keep existing API, static data, and security/noindex settings. Preserve reduced-motion and keyboard navigation. Retain scroll entrance animations, reading progress, interaction feedback, Planck animation, network camera motion, and navigation active state. Respect reduced-motion and pause controls. Do not remove existing motion merely to simplify the design. Browser testing in Edge at desktop and mobile widths, not a claim of Safari verification.
 
 References consulted:
 - https://github.com/anthropics/skills/tree/main/skills/frontend-design
@@ -25,3 +25,5 @@ Additional design references consulted in the preceding design study:
 - https://github.com/MengTo/Skills
 - https://github.com/bergside/awesome-design-skills
 These are references, not installed dependencies or imported templates.
+
+Motion preference: preserve earlier motion effects alongside new animations. Keep scientific motion faithful to the underlying data; avoid using layout shifts or fabricated physical evolution as visual effects.

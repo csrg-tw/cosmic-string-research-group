@@ -32,7 +32,8 @@ nav {display:flex;align-items:center;gap:clamp(12px,1.45vw,23px);}
 nav a {font-size:13px;white-space:nowrap;text-decoration:none;color:var(--muted);padding:10px 0;}
 nav a:hover,nav a[aria-current="location"] {color:var(--paper);text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:8px;}
 .menu-btn {display:none;color:var(--paper);border:1px solid var(--line);background:transparent;border-radius:var(--radius);font-size:20px;padding:4px 12px;cursor:pointer;}
-.reading-progress {display:none;}
+.reading-progress {position:absolute;bottom:-1px;left:0;right:0;height:2px;pointer-events:none;}
+.reading-progress::after {display:block;content:"";width:100%;height:100%;background:var(--amber);transform:scaleX(var(--reading-progress,0));transform-origin:left;}
 /* The opening is a single field of view. The whole periodic-cell projection
    fits in the image region; the text does not obscure the calculated data. */
 .hero {position:relative;isolation:isolate;overflow:hidden;min-height:590px;display:flex;align-items:center;padding:62px 0 74px;}
@@ -355,3 +356,22 @@ nav a:hover::after,nav a[aria-current="location"]::after {transform:scaleX(1);}
 [data-motion="paused"] .resource-panel:not([hidden]) {animation:none;}
 @media(max-width:760px){.lattice-hero-art canvas{max-height:320px;}.lattice-caption{justify-content:center;}}
 @media(prefers-reduced-motion:reduce){nav a,nav a::after,.btn,.resource-tab,.resource-more{transition:none;}.resource-panel:not([hidden]){animation:none;}}
+/* Restore previous scroll entrances and interactive motion. */
+.reveal-in {animation:reveal-in .72s cubic-bezier(.2,.65,.25,1) backwards;animation-delay:var(--reveal-delay,0ms);}
+@keyframes reveal-in {from{opacity:.46;transform:translateY(13px);}to{opacity:1;transform:translateY(0);}}
+.resource-item {position:relative;transition:background-color .22s;}
+.resource-item::after {content:"";position:absolute;bottom:-1px;left:0;right:0;height:1px;background:var(--link);transform:scaleX(0);transform-origin:left;transition:transform .25s;}
+.resource-item:hover::after,.resource-item:focus-visible::after {transform:scaleX(1);}
+.note-card h3 a,.resource-title,.member-website,.map-link {transition:color .2s;}
+.field-caption button,.sky-controls button,.sky-close,#networkMotion {transition:color .18s,background-color .18s,border-color .18s;}
+@media(hover:hover) and (pointer:fine) {
+  #research .card,.note-card {transition:transform .28s,border-color .22s;}
+  #research .card:hover {transform:translateX(3px);}
+  .note-card:hover {transform:translateY(-2px);}
+}
+[data-motion="paused"] .reveal-in {animation:none;}
+@media(prefers-reduced-motion:reduce) {
+  .reveal-in {animation:none;}
+  .resource-item,.resource-item::after,.note-card,.note-card h3 a,.resource-title,.member-website,.map-link,.field-caption button,.sky-controls button,.sky-close,#networkMotion,#research .card {transition:none;}
+  #research .card:hover,.note-card:hover {transform:none;}
+}

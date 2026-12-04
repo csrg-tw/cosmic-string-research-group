@@ -232,6 +232,22 @@
     let ticking=false;
     const queue=()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{update();ticking=false;});}};
     addEventListener("scroll",queue,{passive:true}); addEventListener("resize",queue); addEventListener("hashchange",queue); update();
+    // Restore the original one-time scroll entrance motion, without hiding content.
+    if ("IntersectionObserver" in window) {
+      const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+      const observer=new IntersectionObserver(entries=>{
+        for(const entry of entries) if(entry.isIntersecting){
+          observer.unobserve(entry.target);
+          if(!reduced.matches && document.documentElement.dataset.motion!=="paused") entry.target.classList.add("reveal-in");
+        }
+      },{threshold:.1});
+      document.addEventListener("animationend",event=>{if(event.animationName==="reveal-in")event.target.classList.remove("reveal-in");});
+      document.addEventListener("csrg-motion",()=>{if(document.documentElement.dataset.motion==="paused")document.querySelectorAll(".reveal-in").forEach(el=>el.classList.remove("reveal-in"));});
+      document.querySelectorAll(".hero-copy, .section h2, #research .card, .member, .meeting, .pub-year li, #news .news li, #joinText, #contact .contact").forEach((el,i)=>{
+        el.style.setProperty("--reveal-delay",(i%4*35)+"ms");
+        observer.observe(el);
+      });
+    }
 
   }
   async function load() {
