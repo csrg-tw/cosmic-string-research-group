@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {test} from "node:test";
 import {readFileSync} from "node:fs";
 import {CANONICAL,SECTIONS,getSearchMetadata,sectionForPath} from "../functions/search-metadata.js";
-const read=name=>readFileSync(new URL("../"+name,import.meta.url),"utf8");
+const read=name=>readFileSync(new URL("../"+name,import.meta.url),"utf8").replace(/\r\n/g,"\n");
 const template=read("index.html");
 const settings={groupName:"宇宙弦研究小組",groupNameEn:"Cosmic String Research Group",affiliation:"國立臺灣大學",intro:"小組介紹",searchTitle:"首頁標題",description:"首頁摘要",researchHeading:"研究方向",membersHeading:"成員",meetingsHeading:"例行 Meeting",publicationsHeading:"論文發表",notesHeading:"學習資源",newsHeading:"最新消息",joinHeading:"加入我們",contactHeading:"聯絡資訊",join:"招生資訊",address:"校園"};
 const data={settings,research:[{title:"宇宙弦"}],members:[{group:"博士生",people:[{name:"測試成員"}]}],meetings:[{title:"研討會",schedule:"Friday"}],publications:[{title:"Test publication"}],categories:[{label:"學習筆記"}],notes:[{title:"宇宙學"}],news:[{text:"研討會消息"}]};
